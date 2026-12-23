@@ -194,6 +194,8 @@ export class ThreeAtelierWorld {
 
   private isVisible = true;
   private readonly reducedMotion: boolean;
+  private readonly isTouchDevice: boolean;
+  private lastResizeWidth = 0;
   private rafId: number | null = null;
   private lastTime = 0;
   private elapsedTime = 0;
@@ -202,6 +204,7 @@ export class ThreeAtelierWorld {
   public constructor(container: HTMLElement) {
     this.container = container;
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.isTouchDevice = window.matchMedia('(pointer: coarse)').matches || window.innerWidth < 768;
     this.initRenderer();
     this.bindEvents();
     this.startLoop();
@@ -209,11 +212,13 @@ export class ThreeAtelierWorld {
 
   private initRenderer(): void {
     const canvas = document.createElement('canvas');
+    const useAA = !this.isTouchDevice;
     const contextAttrs: WebGLContextAttributes = {
       alpha: false,
-      antialias: true,
+      antialias: useAA,
       depth: false,
       stencil: false,
+      powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
     };
 
@@ -230,7 +235,7 @@ export class ThreeAtelierWorld {
       this.renderer = new THREE.WebGLRenderer({
         canvas,
         context: gl,
-        antialias: true,
+        antialias: useAA,
         alpha: false,
       });
     } catch {
@@ -238,7 +243,8 @@ export class ThreeAtelierWorld {
       return;
     }
 
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const maxDpr = this.isTouchDevice ? 1.25 : 2;
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.container.appendChild(canvas);
 
@@ -265,15 +271,14 @@ export class ThreeAtelierWorld {
       },
     });
 
-    const isMobile = window.innerWidth < 768;
-    const segX = isMobile ? 64 : 128;
-    const segY = isMobile ? 48 : 96;
+    const segX = this.isTouchDevice ? 36 : 128;
+    const segY = this.isTouchDevice ? 28 : 96;
     this.geometry = new THREE.PlaneGeometry(4.4, 3.0, segX, segY);
     this.mesh = new THREE.Mesh(this.geometry, this.material);
     this.scene.add(this.mesh);
 
     this.loadFabricTexture();
-    this.resize();
+    this.resize(true);
   }
 
   private loadFabricTexture(): void {
@@ -314,8 +319,14 @@ export class ThreeAtelierWorld {
     this.fallbackEl = el;
   }
 
-  private resize(): void {
+  private resize(force = false): void {
     const width = Math.max(1, this.container.clientWidth || window.innerWidth);
+    // On mobile touch browsers (iOS Safari), ignore vertical-only address bar height changes
+    // during scroll to prevent WebGL buffer reallocation, flicker, and aspect-ratio jumps.
+    if (!force && this.isTouchDevice && Math.abs(width - this.lastResizeWidth) < 2) {
+      return;
+    }
+    this.lastResizeWidth = width;
     const height = Math.max(1, this.container.clientHeight || window.innerHeight);
     const aspect = width / height;
 
@@ -335,11 +346,11 @@ export class ThreeAtelierWorld {
   }
 
   private readonly handleResize = (): void => {
-    this.resize();
+    this.resize(false);
   };
 
   private readonly handlePointerMove = (e: PointerEvent): void => {
-    if (this.reducedMotion) return;
+    if (this.reducedMotion || this.isTouchDevice || e.pointerType !== 'mouse') return;
     const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     const ny = -((e.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
     this.targetPointerX = Math.max(-1.1, Math.min(1.1, nx));
@@ -425,15 +436,19 @@ export class ThreeAtelierWorld {
     const ptrActive = this.pointerActiveSpring.step(this.pointerActiveTarget, dt);
 
     if (this.material && this.mesh) {
-      this.mesh.rotation.y = px * 0.028 * ptrActive;
-      this.mesh.rotation.x = -py * 0.02 * ptrActive;
+      if (!this.isTouchDevice) {
+        this.mesh.rotation.y = px * 0.028 * ptrActive;
+        this.mesh.rotation.x = -py * 0.02 * ptrActive;
+      }
 
       this.material.uniforms.u_time.value = this.elapsedTime;
       this.material.uniforms.u_scroll.value = smoothScroll;
-      this.material.uniforms.u_scrollVel.value = this.scrollVelocity;
+      this.material.uniforms.u_scrollVel.value = this.isTouchDevice
+        ? this.scrollVelocity * 0.35
+        : this.scrollVelocity;
       this.material.uniforms.u_pointer.value.set(px, py);
       this.material.uniforms.u_pointerVel.value.set(this.pointerVelX, this.pointerVelY);
-      this.material.uniforms.u_pointerActive.value = ptrActive;
+      this.material.uniforms.u_pointerActive.value = this.isTouchDevice ? 0 : ptrActive;
       this.renderOnce();
     } else if (this.fallbackEl) {
       this.fallbackEl.style.setProperty('--ptr-x', `${(px * 0.5 + 0.5) * 100}%`);
