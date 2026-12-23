@@ -1,0 +1,987 @@
+import './styles/main.css';
+import {
+  submitEmbroideryLead,
+  type EmbroideryLeadPayload,
+  type Locale,
+} from './config/formEndpoint';
+import { TRANSLATIONS, type TranslationBundle } from './i18n/translations';
+import { initAccessibleFormValidation } from './utils/formAccessibility';
+import { initUaPhoneMask } from './utils/phoneMask';
+import type { ThreeAtelierWorld } from './webgl/ThreeAtelierWorld';
+
+const STORAGE_LANG_KEY = 'imperia_vyshyvky_lang';
+const STORAGE_THEME_KEY = 'imperia_vyshyvky_theme';
+const SUPPORTED_LOCALES: Locale[] = ['uk', 'ru', 'en'];
+type ThemePreference = 'system' | 'light' | 'dark';
+const SUPPORTED_THEMES: ThemePreference[] = ['system', 'light', 'dark'];
+
+const CLIENT_LOGOS = [
+  { name: 'Укрзалізниця', src: '/images/clients/01-uz.png' },
+  { name: 'ФК Металіст 1925', src: '/images/clients/02-metalist-1925.png' },
+  { name: 'КОЛО.ТБ', src: '/images/clients/03-kolo-tv.png' },
+  { name: 'PromoRepublic', src: '/images/clients/04-promorepublic.png' },
+  { name: 'Національний комітет ВГО', src: '/images/clients/05-nk-vgo.png' },
+  { name: 'Cosmonova | Net', src: '/images/clients/06-cosmonova.png' },
+  { name: 'Sayana Bali Spa', src: '/images/clients/07-sayana.png' },
+  { name: 'FBN Україна', src: '/images/clients/08-fbn.png' },
+  { name: 'Legion Building', src: '/images/clients/09-legion-building.png' },
+  { name: 'Граніт Служба Охорони', src: '/images/clients/10-granit.png' },
+  { name: 'ITIS', src: '/images/clients/11-itis.png' },
+  { name: 'РегіонБуд', src: '/images/clients/12-regionbud.png' },
+  { name: 'Broshisha Hookah Store', src: '/images/clients/13-broshisha.png' },
+  { name: 'Bobath Center', src: '/images/clients/14-bobath.png' },
+  { name: 'MD Fashion', src: '/images/clients/15-md-fashion.png' },
+] as const;
+
+function detectInitialTheme(): ThemePreference {
+  try {
+    const saved = localStorage.getItem(STORAGE_THEME_KEY);
+    if (saved && SUPPORTED_THEMES.includes(saved as ThemePreference)) {
+      return saved as ThemePreference;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return 'system';
+}
+
+function detectSystemLocale(): Locale {
+  const candidates: string[] = [];
+  if (Array.isArray(navigator.languages)) {
+    candidates.push(...navigator.languages);
+  }
+  if (navigator.language) {
+    candidates.push(navigator.language);
+  }
+
+  let resolvedLocale = '';
+  let resolvedTimeZone = '';
+  try {
+    const opts = Intl.DateTimeFormat().resolvedOptions();
+    resolvedLocale = opts.locale ?? '';
+    resolvedTimeZone = opts.timeZone ?? '';
+    if (resolvedLocale) candidates.push(resolvedLocale);
+  } catch {
+    // Ignore Intl errors
+  }
+
+  for (const tag of candidates) {
+    const norm = tag.toLowerCase();
+    const [lang, region] = norm.split(/[-_]/);
+    if (lang === 'uk' || region === 'ua') {
+      return lang === 'ru' ? 'ru' : 'uk';
+    }
+    if (lang === 'ru') return 'ru';
+    if (lang === 'en') return 'en';
+  }
+
+  if (resolvedTimeZone === 'Europe/Kyiv' || resolvedTimeZone === 'Europe/Kiev') {
+    return 'uk';
+  }
+  return candidates.length > 0 ? 'en' : 'uk';
+}
+
+function detectInitialLocale(): Locale {
+  const queryLang = new URLSearchParams(window.location.search).get('lang');
+  if (queryLang && SUPPORTED_LOCALES.includes(queryLang as Locale)) {
+    return queryLang as Locale;
+  }
+  try {
+    const saved = localStorage.getItem(STORAGE_LANG_KEY);
+    if (saved && SUPPORTED_LOCALES.includes(saved as Locale)) {
+      return saved as Locale;
+    }
+  } catch {
+    // Ignore storage restrictions
+  }
+  return detectSystemLocale();
+}
+
+function assetUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
+function escapeHtml(text: string): string {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+function resolveKey(bundle: TranslationBundle, path: string): string {
+  const segments = path.split('.');
+  let cursor: unknown = bundle;
+  for (const segment of segments) {
+    if (cursor && typeof cursor === 'object' && segment in (cursor as Record<string, unknown>)) {
+      cursor = (cursor as Record<string, unknown>)[segment];
+    } else {
+      return '';
+    }
+  }
+  return typeof cursor === 'string' ? cursor : '';
+}
+
+let supportsDisplayTransition: boolean | undefined;
+
+function canTransitionDisplay(): boolean {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  void getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit(): boolean {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+async function closeTopLayerDialog(dialog: HTMLDialogElement): Promise<void> {
+  if (!dialog.open) return;
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => window.setTimeout(r, 400)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
+
+class EmbroideryEmpireApp {
+  private locale: Locale = detectInitialLocale();
+  private theme: ThemePreference = detectInitialTheme();
+  private world: ThreeAtelierWorld | null = null;
+  private quoteDialog: HTMLDialogElement | null = null;
+  private activeBeat = 0;
+  private activeReviewIdx = 0;
+  private programmaticReviewScrollUntil = 0;
+  private selectedServiceId: string | undefined;
+
+  public init(): void {
+    const stageEl = document.getElementById('three-stage');
+    if (stageEl) {
+      void import('./webgl/ThreeAtelierWorld').then(({ ThreeAtelierWorld: WorldCtor }) => {
+        this.world = new WorldCtor(stageEl);
+        this.world.setThemeMode(this.resolveIsDarkTheme());
+      });
+    }
+
+    this.bindThemeSwitcher();
+    this.bindQuoteDialog();
+    this.bindLanguageAndRuler();
+    this.bindReviewsSlider();
+    this.renderClientsMarquee();
+    this.bindScrollChoreography();
+    this.bindForm();
+    this.applyTheme(this.theme);
+    this.applyLocale(this.locale, false);
+  }
+
+  private resolveIsDarkTheme(): boolean {
+    return (
+      this.theme === 'dark' ||
+      (this.theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+    );
+  }
+
+  private applyTheme(nextTheme: ThemePreference): void {
+    this.theme = nextTheme;
+    if (nextTheme === 'system') {
+      delete document.documentElement.dataset.theme;
+    } else {
+      document.documentElement.dataset.theme = nextTheme;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, nextTheme);
+    } catch {
+      // Ignore private storage errors
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-opt]').forEach((btn) => {
+      const active = btn.dataset.themeOpt === nextTheme;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll<SVGElement>('[data-theme-icon]').forEach((icon) => {
+      icon.toggleAttribute('hidden', icon.dataset.themeIcon !== nextTheme);
+    });
+
+    const themeTrigger = document.getElementById('theme-trigger');
+    const activeOpt = document.querySelector<HTMLButtonElement>(`[data-theme-opt="${nextTheme}"]`);
+    if (themeTrigger && activeOpt) {
+      const label = activeOpt.getAttribute('aria-label');
+      if (label) themeTrigger.title = label;
+    }
+
+    const isDark = this.resolveIsDarkTheme();
+    this.world?.setThemeMode(isDark);
+    document
+      .getElementById('meta-theme-color')
+      ?.setAttribute('content', isDark ? '#121110' : '#f4f1ea');
+  }
+
+  private closeHeaderMenus(except?: 'theme' | 'lang'): void {
+    const menus: Array<{ id: 'theme' | 'lang'; triggerId: string; menuId: string }> = [
+      { id: 'theme', triggerId: 'theme-trigger', menuId: 'theme-menu' },
+      { id: 'lang', triggerId: 'lang-trigger', menuId: 'lang-menu' },
+    ];
+    for (const item of menus) {
+      if (item.id === except) continue;
+      const menu = document.getElementById(item.menuId);
+      const trigger = document.getElementById(item.triggerId);
+      if (menu && !menu.hidden) {
+        menu.hidden = true;
+        trigger?.setAttribute('aria-expanded', 'false');
+      }
+    }
+  }
+
+  private bindThemeSwitcher(): void {
+    const dropdown = document.getElementById('theme-dropdown');
+    const trigger = document.getElementById('theme-trigger') as HTMLButtonElement | null;
+    const menu = document.getElementById('theme-menu');
+
+    trigger?.addEventListener('click', () => {
+      if (!menu) return;
+      const nextOpen = menu.hidden;
+      this.closeHeaderMenus(nextOpen ? 'theme' : undefined);
+      menu.hidden = !nextOpen;
+      trigger.setAttribute('aria-expanded', String(nextOpen));
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.themeOpt as ThemePreference | undefined;
+        this.closeHeaderMenus();
+        if (next && SUPPORTED_THEMES.includes(next)) {
+          this.applyTheme(next);
+        }
+      });
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (dropdown && !dropdown.contains(e.target as Node) && menu && !menu.hidden) {
+        this.closeHeaderMenus('lang');
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu && !menu.hidden) {
+        this.closeHeaderMenus('lang');
+        trigger?.focus();
+      }
+    });
+
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (this.theme === 'system') {
+        this.applyTheme('system');
+      }
+    });
+  }
+
+  private applyLocale(nextLocale: Locale, animate = true): void {
+    const updateDom = (): void => {
+      this.locale = nextLocale;
+      const t = TRANSLATIONS[nextLocale];
+
+      this.updateSeoAndSchema(nextLocale, t);
+
+      if (animate) {
+        try {
+          localStorage.setItem(STORAGE_LANG_KEY, nextLocale);
+        } catch {
+          // Ignore private storage errors
+        }
+
+        const url = new URL(window.location.href);
+        if (nextLocale === 'uk') {
+          url.searchParams.delete('lang');
+        } else {
+          url.searchParams.set('lang', nextLocale);
+        }
+        window.history.replaceState({}, '', url);
+      }
+
+      const LOCALE_CODES: Record<Locale, string> = { uk: 'УКР', ru: 'РУС', en: 'ENG' };
+      const langCurrentCode = document.getElementById('lang-current-code');
+      if (langCurrentCode) langCurrentCode.textContent = LOCALE_CODES[nextLocale];
+      document.querySelectorAll<HTMLButtonElement>('[data-lang-opt]').forEach((btn) => {
+        const isActive = btn.dataset.langOpt === nextLocale;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+
+      const brandName = document.getElementById('header-brand-name');
+      if (brandName) brandName.textContent = t.brandName;
+
+      document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (!key) return;
+        const val = resolveKey(t, key);
+        if (val) el.textContent = val;
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (!key) return;
+        const val = resolveKey(t, key);
+        if (val && (el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) {
+          el.placeholder = val;
+        }
+      });
+
+      document.querySelectorAll<HTMLElement>('[data-i18n-aria]').forEach((el) => {
+        const key = el.dataset.i18nAria;
+        if (!key) return;
+        const val = resolveKey(t, key);
+        if (val) {
+          el.setAttribute('aria-label', val);
+          if (el.hasAttribute('title')) {
+            el.setAttribute('title', val);
+          }
+        }
+      });
+
+      const themeTrigger = document.getElementById('theme-trigger');
+      const activeThemeOpt = document.querySelector<HTMLButtonElement>(
+        `[data-theme-opt="${this.theme}"]`,
+      );
+      if (themeTrigger && activeThemeOpt) {
+        const label = activeThemeOpt.getAttribute('aria-label');
+        if (label) themeTrigger.title = label;
+      }
+
+      this.renderHeroTrustStrip(t);
+      this.renderDeliverables(t);
+      this.renderProcessSteps(t);
+      this.renderPortfolio(t);
+      this.renderProofMetrics(t);
+      this.renderReviews(t);
+      this.renderFaq(t);
+      this.syncBeatTelemetry(this.activeBeat);
+    };
+
+    const docWithVt = document as Document & { startViewTransition?: (cb: () => void) => void };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (animate && !reduced && typeof docWithVt.startViewTransition === 'function') {
+      docWithVt.startViewTransition(updateDom);
+    } else {
+      updateDom();
+    }
+  }
+
+  private updateSeoAndSchema(locale: Locale, t: TranslationBundle): void {
+    document.documentElement.lang = locale;
+    document.title = t.meta.title;
+
+    const canonicalUrl =
+      locale === 'uk'
+        ? 'https://www.imperia-vyshyvky.com.ua/'
+        : `https://www.imperia-vyshyvky.com.ua/?lang=${locale}`;
+
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
+    document.getElementById('seo-canonical')?.setAttribute('href', canonicalUrl);
+    document.getElementById('og-title')?.setAttribute('content', t.meta.title);
+    document.getElementById('og-desc')?.setAttribute('content', t.meta.description);
+    document.getElementById('og-url')?.setAttribute('content', canonicalUrl);
+    document.getElementById('og-locale')?.setAttribute('content', t.meta.ogLocale);
+    document.getElementById('tw-title')?.setAttribute('content', t.meta.title);
+    document.getElementById('tw-desc')?.setAttribute('content', t.meta.description);
+
+    const schemaEl = document.getElementById('schema-ld-json');
+    if (schemaEl) {
+      schemaEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': 'https://www.imperia-vyshyvky.com.ua/#organization',
+            name: t.brandName,
+            alternateName: ['Імперія Вишивки', 'Империя Вышивки', 'Embroidery Empire'],
+            url: canonicalUrl,
+            logo: 'https://www.imperia-vyshyvky.com.ua/brand/logo-site.svg',
+            sameAs: [
+              'https://t.me/+380965084889',
+              'https://wa.me/+380965084889',
+              'viber://chat?number=%2B380965084889',
+            ],
+            contactPoint: {
+              '@type': 'ContactPoint',
+              telephone: '+380965084889',
+              contactType: 'sales',
+              areaServed: 'UA',
+              availableLanguage: ['uk', 'ru', 'en'],
+            },
+          },
+          {
+            '@type': 'LocalBusiness',
+            '@id': 'https://www.imperia-vyshyvky.com.ua/#localbusiness',
+            name: t.brandName,
+            url: canonicalUrl,
+            telephone: '+380965084889',
+            image: 'https://www.imperia-vyshyvky.com.ua/og-preview.jpg',
+            priceRange: '$$',
+            areaServed: 'UA',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'вулиця Тарасівська, 32',
+              addressLocality: 'Bucha',
+              addressRegion: 'Kyiv Oblast',
+              addressCountry: 'UA',
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: t.faq.items.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ],
+      });
+    }
+  }
+
+  private bindQuoteDialog(): void {
+    const dialog = document.getElementById('quote-dialog') as HTMLDialogElement | null;
+    if (!dialog) return;
+    this.quoteDialog = dialog;
+
+    document.querySelectorAll<HTMLElement>('[data-open-quote-modal]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        this.openQuoteModal();
+      });
+    });
+
+    document.getElementById('quote-dialog-close')?.addEventListener('click', () => {
+      void closeTopLayerDialog(dialog);
+    });
+
+    dialog.addEventListener('cancel', (event) => {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        void closeTopLayerDialog(dialog);
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+    });
+
+    // Safari fallback for closedby="any" light dismiss (requires press + release outside bounds)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      const isOutside = (e: PointerEvent): boolean => {
+        const r = dialog.getBoundingClientRect();
+        return (
+          e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom
+        );
+      };
+      let pressedOutside = false;
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) {
+          void closeTopLayerDialog(dialog);
+        }
+      });
+    }
+  }
+
+  private openQuoteModal(serviceId?: string): void {
+    if (serviceId) this.selectedServiceId = serviceId;
+    const dialog = this.quoteDialog;
+    if (!dialog) return;
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+  }
+
+  private selectServiceAndScrollToForm(serviceId: string): void {
+    this.openQuoteModal(serviceId);
+  }
+
+  private renderHeroTrustStrip(t: TranslationBundle): void {
+    const strip = document.getElementById('hero-trust-strip');
+    if (!strip) return;
+    strip.innerHTML = t.scene.beat1.trustStrip
+      .map((item) => `<li>${escapeHtml(item)}</li>`)
+      .join('');
+  }
+
+  private renderDeliverables(t: TranslationBundle): void {
+    const grid = document.getElementById('deliverable-grid');
+    if (!grid) return;
+
+    grid.innerHTML = t.scene.beat2.items
+      .map(
+        (item) => `
+        <button
+          type="button"
+          class="flex appearance-none items-center justify-between gap-4 border-0 border-t border-line bg-transparent px-1 py-[0.9rem] text-start text-ink cursor-pointer transition-[padding-inline-start,color] duration-200 ease-expo hover:ps-[0.45rem] hover:text-accent"
+          data-select-srv="${escapeHtml(item.serviceId)}"
+        >
+          <div>
+            <strong class="block font-display text-[1.25rem] font-semibold leading-[1.15]">${escapeHtml(item.title)}</strong>
+            <span class="mt-[0.15rem] block text-[0.82rem] text-ink-muted">${escapeHtml(item.meta)}</span>
+          </div>
+          <span class="font-mono text-[0.8rem]">+</span>
+        </button>`,
+      )
+      .join('');
+
+    grid.querySelectorAll<HTMLButtonElement>('[data-select-srv]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.selectSrv;
+        if (id) this.selectServiceAndScrollToForm(id);
+      });
+    });
+  }
+
+  private renderProcessSteps(t: TranslationBundle): void {
+    const list = document.getElementById('process-list');
+    if (!list) return;
+    list.innerHTML = t.scene.beat3.steps
+      .map(
+        (step) => `
+        <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3 border-t border-line py-3">
+          <span class="pt-[0.2rem] font-mono text-[0.76rem] text-accent">${escapeHtml(step.num)}</span>
+          <div>
+            <strong class="mb-[0.15rem] block text-[0.96rem] font-semibold">${escapeHtml(step.title)}</strong>
+            <p class="m-0 text-[0.84rem] leading-[1.45] text-ink-muted">${escapeHtml(step.desc)}</p>
+          </div>
+        </li>`,
+      )
+      .join('');
+  }
+
+  private renderPortfolio(t: TranslationBundle): void {
+    const grid = document.getElementById('portfolio-grid');
+    if (!grid) return;
+    grid.innerHTML = t.portfolio.items
+      .map(
+        (item) => `
+        <figure class="group/card m-0 flex flex-col gap-[0.85rem]">
+          <div class="aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-surface">
+            <img
+              src="${escapeHtml(assetUrl(item.image))}"
+              alt="${escapeHtml(item.alt)}"
+              width="800"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="block size-full object-cover object-[center_22%] transition-transform duration-500 ease-expo group-hover/card:scale-[1.03]"
+            />
+          </div>
+          <figcaption>
+            <h3 class="mb-1 font-display text-[1.32rem] font-semibold">${escapeHtml(item.title)}</h3>
+            <p class="m-0 text-[0.86rem] leading-[1.5] text-ink-muted">${escapeHtml(item.description)}</p>
+          </figcaption>
+        </figure>`,
+      )
+      .join('');
+  }
+
+  private renderProofMetrics(t: TranslationBundle): void {
+    const container = document.getElementById('proof-metrics');
+    if (!container) return;
+    container.innerHTML = t.proof.metrics
+      .map(
+        (m) => `
+        <div>
+          <strong class="mb-[0.45rem] block font-display text-[clamp(1.85rem,1.3rem+1.8vw,2.75rem)] font-medium leading-[1.05] text-ink">${escapeHtml(m.value)}</strong>
+          <p class="m-0 text-[0.88rem] leading-[1.5] text-ink-muted">${escapeHtml(m.label)}</p>
+        </div>`,
+      )
+      .join('');
+  }
+
+  private bindReviewsSlider(): void {
+    const track = document.getElementById('reviews-grid');
+    if (!track) return;
+
+    const stepSlide = (delta: number): void => {
+      const total = TRANSLATIONS[this.locale].reviews.items.length;
+      if (total === 0) return;
+      const next = (this.activeReviewIdx + delta + total) % total;
+      this.scrollToReview(next);
+    };
+
+    document.getElementById('reviews-prev')?.addEventListener('click', () => stepSlide(-1));
+    document.getElementById('reviews-next')?.addEventListener('click', () => stepSlide(1));
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepSlide(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepSlide(-1);
+      }
+    });
+
+    let rafPending = false;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (performance.now() < this.programmaticReviewScrollUntil) return;
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(() => {
+          rafPending = false;
+          const cards = track.querySelectorAll<HTMLElement>('.review-card');
+          if (!cards.length) return;
+          const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+          let nearestIdx = 0;
+          if (track.scrollLeft <= 4) {
+            nearestIdx = 0;
+          } else if (maxScroll > 0 && track.scrollLeft >= maxScroll - 4) {
+            nearestIdx = cards.length - 1;
+          } else {
+            const viewCenter = track.scrollLeft + track.clientWidth * 0.5;
+            let minDist = Number.POSITIVE_INFINITY;
+            cards.forEach((card, idx) => {
+              const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
+              const dist = Math.abs(cardCenter - viewCenter);
+              if (dist < minDist) {
+                minDist = dist;
+                nearestIdx = idx;
+              }
+            });
+          }
+          if (nearestIdx !== this.activeReviewIdx) {
+            this.activeReviewIdx = nearestIdx;
+            this.syncReviewSliderUi(cards.length);
+          }
+        });
+      },
+      { passive: true },
+    );
+  }
+
+  private scrollToReview(idx: number): void {
+    const track = document.getElementById('reviews-grid');
+    if (!track) return;
+    const cards = track.querySelectorAll<HTMLElement>('.review-card');
+    const target = cards[idx];
+    if (!target) return;
+    this.activeReviewIdx = idx;
+    this.programmaticReviewScrollUntil = performance.now() + 500;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    const targetLeft =
+      idx === cards.length - 1 ? maxScroll : Math.min(maxScroll, target.offsetLeft);
+    track.scrollTo({
+      left: targetLeft,
+      behavior: reduced ? 'auto' : 'smooth',
+    });
+    this.syncReviewSliderUi(cards.length);
+  }
+
+  private syncReviewSliderUi(total: number): void {
+    const counter = document.getElementById('reviews-counter');
+    if (counter) {
+      const cur = String(this.activeReviewIdx + 1).padStart(2, '0');
+      const max = String(total).padStart(2, '0');
+      counter.textContent = `${cur} / ${max}`;
+    }
+    document.querySelectorAll<HTMLButtonElement>('#reviews-dots .slider-dot').forEach((dot, i) => {
+      const active = i === this.activeReviewIdx;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-current', active ? 'true' : 'false');
+    });
+  }
+
+  private renderReviews(t: TranslationBundle): void {
+    const grid = document.getElementById('reviews-grid');
+    if (grid) {
+      grid.innerHTML = t.reviews.items
+        .map(
+          (item) => `
+          <blockquote class="review-card m-0 flex flex-[0_0_88%] snap-start flex-col justify-between gap-[1.1rem] rounded-[6px] border border-line bg-surface px-[1.6rem] py-[1.45rem] min-[44rem]:flex-[0_0_min(62%,34rem)] min-[44rem]:px-8 min-[44rem]:py-[1.7rem]">
+            <p class="m-0 font-display text-[clamp(1.25rem,1.1rem+0.6vw,1.55rem)] italic leading-[1.38] text-ink">${escapeHtml(item.quote)}</p>
+            <footer class="flex items-center justify-between gap-3 border-t border-line pt-[0.9rem] text-[0.8rem] text-ink-muted">
+              <span>${escapeHtml(item.context)}</span>
+              <time class="font-mono text-[0.8rem]">${escapeHtml(item.time)}</time>
+            </footer>
+          </blockquote>`,
+        )
+        .join('');
+    }
+
+    const dots = document.getElementById('reviews-dots');
+    if (dots) {
+      dots.innerHTML = t.reviews.items
+        .map(
+          (_, idx) => `
+          <button
+            type="button"
+            class="slider-dot ${idx === this.activeReviewIdx ? 'is-active' : ''} size-[6px] min-h-[6px] min-w-[6px] cursor-pointer appearance-none rounded-full border-0 bg-line-strong p-0 transition-[inline-size,background-color] duration-200 ease-expo [&.is-active]:w-[28px] [&.is-active]:bg-accent"
+            aria-label="${String(idx + 1).padStart(2, '0')}"
+            aria-current="${idx === this.activeReviewIdx ? 'true' : 'false'}"
+            data-review-dot="${idx}"
+          ></button>`,
+        )
+        .join('');
+      dots.querySelectorAll<HTMLButtonElement>('[data-review-dot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.reviewDot);
+          if (Number.isFinite(idx)) this.scrollToReview(idx);
+        });
+      });
+    }
+
+    this.syncReviewSliderUi(t.reviews.items.length);
+  }
+
+  private renderClientsMarquee(): void {
+    const track = document.getElementById('clients-marquee-track');
+    if (!track) return;
+
+    const buildGroup = (isDuplicate: boolean): string =>
+      `<ul class="logo-marquee-group m-0 flex list-none items-center gap-4 py-0 pr-4 pl-0" ${isDuplicate ? 'aria-hidden="true"' : ''}>` +
+      CLIENT_LOGOS.map(
+        (logo) => `
+          <li class="flex h-[4.5rem] w-[9.5rem] shrink-0 items-center justify-center rounded-[6px] border border-line bg-logo-card px-4 py-[0.7rem] sm:h-[5.25rem] sm:w-[11.5rem] sm:px-5 sm:py-[0.85rem]">
+            <img
+              src="${escapeHtml(assetUrl(logo.src))}"
+              alt="${isDuplicate ? '' : escapeHtml(logo.name)}"
+              loading="lazy"
+              decoding="async"
+              class="block h-auto max-h-full w-auto max-w-full object-contain mix-blend-multiply contrast-[1.08] saturate-[1.06]"
+            />
+          </li>`,
+      ).join('') +
+      '</ul>';
+
+    track.innerHTML = buildGroup(false) + buildGroup(true);
+  }
+
+  private renderFaq(t: TranslationBundle): void {
+    const list = document.getElementById('faq-list');
+    if (!list) return;
+    list.innerHTML = t.faq.items
+      .map(
+        (item, idx) => `
+        <details class="group/faq border-t border-line" name="imperia-faq" ${idx === 0 ? 'open' : ''}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-[1.35rem] text-[clamp(1.02rem,0.96rem+0.25vw,1.15rem)] font-medium transition-colors duration-150 hover:text-accent">
+            <span>${escapeHtml(item.q)}</span>
+            <span class="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong transition-[transform,border-color,color] duration-200 ease-expo group-open/faq:rotate-45 group-open/faq:border-accent group-open/faq:text-accent" aria-hidden="true">+</span>
+          </summary>
+          <div class="max-w-[62ch] pb-[1.35rem] text-[0.94rem] text-ink-muted">${escapeHtml(item.a)}</div>
+        </details>`,
+      )
+      .join('');
+  }
+
+  private syncBeatTelemetry(beatIndex: number): void {
+    const t = TRANSLATIONS[this.locale];
+    const beats = [t.scene.beat1, t.scene.beat2, t.scene.beat3];
+    const active = beats[beatIndex] ?? beats[0];
+    const k = document.getElementById('telemetry-label');
+    const v = document.getElementById('telemetry-value');
+    if (k) k.textContent = active.tagLabel;
+    if (v) v.textContent = active.tagValue;
+
+    document.querySelectorAll<HTMLButtonElement>('[data-beat-jump]').forEach((btn) => {
+      btn.classList.toggle('is-active', Number(btn.dataset.beatJump) === beatIndex);
+    });
+  }
+
+  private bindLanguageAndRuler(): void {
+    const dropdown = document.getElementById('lang-dropdown');
+    const trigger = document.getElementById('lang-trigger') as HTMLButtonElement | null;
+    const menu = document.getElementById('lang-menu');
+
+    const closeMenu = (restoreFocus = false): void => {
+      if (!trigger || !menu || menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (restoreFocus) trigger.focus();
+    };
+
+    const toggleMenu = (): void => {
+      if (!trigger || !menu) return;
+      const nextOpen = menu.hidden;
+      this.closeHeaderMenus(nextOpen ? 'lang' : undefined);
+      menu.hidden = !nextOpen;
+      trigger.setAttribute('aria-expanded', String(nextOpen));
+    };
+
+    trigger?.addEventListener('click', () => {
+      toggleMenu();
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lang-opt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = btn.dataset.langOpt as Locale | undefined;
+        closeMenu();
+        if (next && SUPPORTED_LOCALES.includes(next) && next !== this.locale) {
+          this.applyLocale(next, true);
+        }
+      });
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (dropdown && !dropdown.contains(e.target as Node)) {
+        closeMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu && !menu.hidden) {
+        closeMenu(true);
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-beat-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.beatJump);
+        const beatEl = document.querySelector<HTMLElement>(`.scroll-beat[data-beat="${idx}"]`);
+        beatEl?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+
+  private bindScrollChoreography(): void {
+    const runway = document.getElementById('experience');
+    const hudHeader = document.querySelector<HTMLElement>('.hud-header');
+    const mobileDock = document.querySelector<HTMLElement>('.mobile-dock');
+    if (!runway) return;
+
+    let cachedRunwayHeight = runway.offsetHeight;
+    let cachedViewportHeight = window.innerHeight;
+    let scrollRafPending = false;
+
+    const updateMetrics = (): void => {
+      cachedRunwayHeight = runway.offsetHeight;
+      cachedViewportHeight = window.innerHeight;
+    };
+
+    const runScrollUpdate = (): void => {
+      scrollRafPending = false;
+      const scrollY = window.scrollY;
+      const travel = Math.max(1, cachedRunwayHeight - cachedViewportHeight);
+      const progress = Math.min(1, Math.max(0, scrollY / travel));
+      const runwayBottom = cachedRunwayHeight - scrollY;
+
+      this.world?.setScrollProgress(progress);
+      this.world?.setStageVisible(runwayBottom > -40);
+
+      // Adaptive header backdrop + CTA contrast when scrolled over the lower content sheet
+      if (hudHeader) {
+        hudHeader.classList.toggle('is-over-sheet', runwayBottom <= 84);
+      }
+
+      // Reveal mobile quick-action dock only after scrolling past Beat 01 to avoid duplicate hero CTAs
+      if (mobileDock) {
+        mobileDock.classList.toggle('is-visible', scrollY > 240);
+      }
+
+      const nextBeat = progress < 0.34 ? 0 : progress < 0.7 ? 1 : 2;
+      if (nextBeat !== this.activeBeat) {
+        this.activeBeat = nextBeat;
+        this.syncBeatTelemetry(nextBeat);
+      }
+    };
+
+    const onScroll = (): void => {
+      if (scrollRafPending) return;
+      scrollRafPending = true;
+      window.requestAnimationFrame(runScrollUpdate);
+    };
+
+    const onResize = (): void => {
+      updateMetrics();
+      onScroll();
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    runScrollUpdate();
+  }
+
+  private bindForm(): void {
+    const form = document.getElementById('embroidery-lead-form') as HTMLFormElement | null;
+    if (!form) return;
+    initAccessibleFormValidation(form);
+
+    const phoneInput = document.getElementById('lead-phone') as HTMLInputElement | null;
+    if (phoneInput) {
+      initUaPhoneMask(phoneInput);
+    }
+
+    const submitBtn = document.getElementById('lead-submit-btn') as HTMLButtonElement | null;
+    const submitText = document.getElementById('lead-submit-text');
+    const errorBanner = document.getElementById('form-error-banner');
+    const successPanel = document.getElementById('form-success-panel');
+    const successDesc = document.getElementById('form-success-desc');
+    const refCode = document.getElementById('form-ref-code');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const t = TRANSLATIONS[this.locale];
+      if (errorBanner) errorBanner.hidden = true;
+      if (submitBtn) submitBtn.disabled = true;
+      if (submitText) submitText.textContent = t.form.submittingBtn;
+
+      const fd = new FormData(form);
+      const payload: EmbroideryLeadPayload = {
+        submittedAt: new Date().toISOString(),
+        locale: this.locale,
+        phone: String(fd.get('tel') ?? '').trim(),
+        service: this.selectedServiceId,
+        sourceUrl: window.location.href,
+      };
+
+      try {
+        const res = await submitEmbroideryLead(payload);
+        form.hidden = true;
+        if (successPanel) {
+          successPanel.hidden = false;
+          if (successDesc) successDesc.textContent = t.form.successText;
+          if (refCode) refCode.textContent = res.referenceId;
+          successPanel.focus();
+        }
+      } catch {
+        if (errorBanner) {
+          errorBanner.textContent = t.form.errorBanner;
+          errorBanner.hidden = false;
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (submitText) submitText.textContent = TRANSLATIONS[this.locale].form.submitBtn;
+      }
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      if (successPanel) successPanel.hidden = true;
+      form.hidden = false;
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  new EmbroideryEmpireApp().init();
+});

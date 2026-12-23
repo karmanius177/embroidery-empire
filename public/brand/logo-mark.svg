@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="iv-gold" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4DFB0" />
+      <stop offset="50%" stop-color="#D4AD63" />
+      <stop offset="100%" stop-color="#9A7229" />
+    </linearGradient>
+    <linearGradient id="iv-needle" x1="64" y1="6" x2="64" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5DC" />
+      <stop offset="50%" stop-color="#E8C987" />
+      <stop offset="100%" stop-color="#A67C30" />
+    </linearGradient>
+  </defs>
+
+  <!-- Split Outer Sacred Diamond Frame -->
+  <path d="M55 21L14 64L55 107" stroke="url(#iv-gold)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M73 21L114 64L73 107" stroke="url(#iv-gold)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Top & Bottom Inner Chevron Sparks -->
+  <path d="M57 33L50 40L57 47M71 33L78 40L71 47" stroke="url(#iv-gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M57 81L50 88L57 95M71 81L78 88L71 95" stroke="url(#iv-gold)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Left & Right Lateral Diamonds -->
+  <path d="M31 55L40 64L31 73L22 64L31 55Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M97 55L106 64L97 73L88 64L97 55Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+
+  <!-- 4 Sacred Ukrainian Ruzha Star Petals + Corner Diamonds -->
+  <!-- Top-Left Quadrant -->
+  <path d="M57 59V41L47 51H35L45 59H57Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M40 35L46 41L40 47L34 41L40 35Z" stroke="url(#iv-gold)" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Top-Right Quadrant -->
+  <path d="M71 59V41L81 51H93L83 59H71Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M88 35L94 41L88 47L82 41L88 35Z" stroke="url(#iv-gold)" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Bottom-Left Quadrant -->
+  <path d="M57 69V87L47 77H35L45 69H57Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M40 81L46 87L40 93L34 87L40 81Z" stroke="url(#iv-gold)" stroke-width="2.5" stroke-linejoin="round" />
+  <!-- Bottom-Right Quadrant -->
+  <path d="M71 69V87L81 77H93L83 69H71Z" stroke="url(#iv-gold)" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M88 81L94 87L88 93L82 87L88 81Z" stroke="url(#iv-gold)" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- Central Industrial Embroidery Needle with Sculpted Oval Eye -->
+  <path
+    d="M64 7C67.2 7 69 11 69 19C69 27 67.3 33 66.8 40L65.6 98L64 121L62.4 98L61.2 40C60.7 33 59 27 59 19C59 11 60.8 7 64 7Z"
+    fill="url(#iv-needle)"
+  />
+  <rect x="62.1" y="12.5" width="3.8" height="15" rx="1.9" fill="#090A0D" />
+</svg>

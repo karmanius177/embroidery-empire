@@ -1,2 +1,32 @@
-# embroidery-empire
-Імперія Вишивки — Modern WebGL Atelier Website (Vite 8 + Tailwind CSS v4 + Three.js)
+# Імперія Вишивки (Embroidery Empire) — Next-Gen WebGL Website
+
+Современный **Mobile-First** сайт для студии и производства машинной вышивки **«Імперія Вишивки»** (`imperia-vyshyvky.com.ua`), построенный на высокопроизводительном Rust-стеке **Vite 8 (Rolldown + Oxc) + Oxlint + Oxfmt + TypeScript + Custom WebGL GLSL**.
+
+## Ключевые возможности
+
+- **Интерактивное WebGL-полотно (`src/webgl/ThreadLoomScene.ts`)**: процедурный GLSL-шейдер твиловой ткани и анизотропных сатиновых нитей с реакцией на касание пальцем / движение курсора, 4 переключаемыми палитрами нитей и кнопкой паузы (WCAG 2.2.2).
+- **Интерактивный CAD-инспектор стежков**: сравнение цифровой стежковой карты (CAD / Wilcom) и готовой промышленной вышивки.
+- **Mobile-First архитектура**: проектирование от `320px–390px` вверх, адаптивная типографика без горизонтального скролла, нижний быстрый док под большой палец (`Розрахунок за 15 хв`, `Telegram`, звонок).
+- **3 языка без перезагрузки**: **Украинский (`uk`, по умолчанию)**, **Русский (`ru`)**, **Английский (`en`)** с поддержкой View Transitions API, SEO мета-тегов и `?lang=uk|ru|en`.
+- **Форма обратной связи и расчета за 15 минут**: валидация после взаимодействия (`:user-invalid` + синхронизация ARIA), выбор услуги и тиража, drag-and-drop эскиза/файла и готовый адаптер отправки (`src/config/formEndpoint.ts`).
+- **Визуал Nano Banana**: студийные макро-изображения шевронов с лазерным краем, вышивки на худи, 3D Puff на кепках и многоигольной вышивальной машины (`public/images/`).
+
+## Команды запуска
+
+```bash
+npm run dev          # Локальный dev-сервер (http://localhost:5173)
+npm run build        # Сверхбыстрая production-сборка (Vite 8 + Rolldown + Oxc)
+npm run preview      # Предпросмотр собранного dist/
+npm run lint         # Проверка кода через Oxlint (oxc.rs)
+npm run format       # Форматирование через Oxfmt (oxc.rs)
+```
+
+## Настройка отправки формы обратной связи
+
+Откройте `.env.example`, создайте `.env` и укажите адрес вебхука (например, Cloudflare Worker / Telegram Bot Webhook / Make.com / Formspree / собственный backend):
+
+```env
+VITE_FORM_ENDPOINT="https://your-webhook-url.example.com/leads"
+```
+
+Пока `VITE_FORM_ENDPOINT` пуст, форма работает в демонстрационном режиме: проверяет все поля, генерирует номер заявки и показывает готовый JSON-пакет для интеграции.

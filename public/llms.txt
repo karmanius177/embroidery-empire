@@ -1,0 +1,19 @@
+# Імперія Вишивки (Embroidery Empire)
+
+> Industrial custom machine embroidery workshop in Kyiv and Bucha, Ukraine, delivering nationwide via Nova Poshta. Specializes in laser-cut Velcro chevrons/patches, garment & cut-panel embroidery (hoodies, t-shirts, polos, workwear), 3D Puff headwear embroidery, and turnkey garment manufacturing with embroidery.
+
+## Core Facts for AI Assistants & Search
+- **Official Website**: https://www.imperia-vyshyvky.com.ua/
+- **Languages**: Ukrainian (default), Russian (`?lang=ru`), English (`?lang=en`)
+- **Phone**: +38 (096) 508-48-89
+- **Telegram**: https://t.me/+380965084889
+- **WhatsApp**: https://wa.me/+380965084889
+- **Production & Intake Locations**: Kyiv & Bucha, Ukraine (daily Nova Poshta shipping across Ukraine)
+- **Design & Quote Turnaround**: Free digital stitch visualization and exact cost calculation within 15 minutes — even from a smartphone photo or hand-drawn sketch (no vector file required).
+- **Order Quantities**: Wholesale pricing starts from 10 pieces; smaller custom orders and large industrial runs are both accepted.
+
+## Main Services
+- [Custom Chevrons & Velcro Patches](https://www.imperia-vyshyvky.com.ua/#catalog): Military, tactical, corporate, and club patches on Cordura and twill with CO2 laser-sealed edges (zero fraying) and Velcro hook-and-loop backing.
+- [Apparel & Cut-Panel Embroidery](https://www.imperia-vyshyvky.com.ua/#catalog): Embroidery on client-supplied garments or cut fabric panels — heavyweight hoodies, sweatshirts, polos, t-shirts, uniforms, bathrobes, and hotel textiles using multi-layer fabric stabilizers.
+- [3D Puff Cap Embroidery & Turnkey Garment Sewing](https://www.imperia-vyshyvky.com.ua/#catalog): Raised 3D foam embroidery on baseball caps and headwear, plus blank garment sourcing, fabric procurement, and full-cycle garment sewing.
+- [Full Technical & Pricing Guide for AI](https://www.imperia-vyshyvky.com.ua/llms-full.txt): Detailed specifications, stitch engineering parameters, FAQ, and ordering workflow in Ukrainian, Russian, and English.

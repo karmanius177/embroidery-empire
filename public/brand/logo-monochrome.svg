@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <path d="M55 21L14 64L55 107M73 21L114 64L73 107" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M57 33L50 40L57 47M71 33L78 40L71 47M57 81L50 88L57 95M71 81L78 88L71 95" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M31 55L40 64L31 73L22 64L31 55ZM97 55L106 64L97 73L88 64L97 55Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M57 59V41L47 51H35L45 59H57ZM71 59V41L81 51H93L83 59H71ZM57 69V87L47 77H35L45 69H57ZM71 69V87L81 77H93L83 69H71Z" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" />
+  <path d="M40 35L46 41L40 47L34 41L40 35ZM88 35L94 41L88 47L82 41L88 35ZM40 81L46 87L40 93L34 87L40 81ZM88 81L94 87L88 93L82 87L88 81Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+  <path d="M64 7C67.2 7 69 11 69 19C69 27 67.3 33 66.8 40L65.6 98L64 121L62.4 98L61.2 40C60.7 33 59 27 59 19C59 11 60.8 7 64 7Z" stroke="currentColor" stroke-width="2.4" />
+  <rect x="62.2" y="13" width="3.6" height="14" rx="1.8" stroke="currentColor" stroke-width="2" />
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 96" fill="none">
+  <defs>
+    <linearGradient id="ld-gold" x1="12" y1="8" x2="84" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4DFB0" />
+      <stop offset="50%" stop-color="#D4AD63" />
+      <stop offset="100%" stop-color="#9A7229" />
+    </linearGradient>
+  </defs>
+  <rect width="472" height="96" rx="16" fill="#090A0D" />
+  <g transform="translate(14, 10) scale(0.59375)">
+    <path d="M55 21L14 64L55 107M73 21L114 64L73 107" stroke="url(#ld-gold)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M31 55L40 64L31 73L22 64L31 55ZM97 55L106 64L97 73L88 64L97 55Z" stroke="url(#ld-gold)" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M57 59V41L47 51H35L45 59H57ZM71 59V41L81 51H93L83 59H71ZM57 69V87L47 77H35L45 69H57ZM71 69V87L81 77H93L83 69H71Z" stroke="url(#ld-gold)" stroke-width="2.8" stroke-linejoin="round" />
+    <path d="M40 35L46 41L40 47L34 41L40 35ZM88 35L94 41L88 47L82 41L88 35ZM40 81L46 87L40 93L34 87L40 81ZM88 81L94 87L88 93L82 87L88 81Z" stroke="url(#ld-gold)" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M64 7C67.2 7 69 11 69 19C69 27 67.3 33 66.8 40L65.6 98L64 121L62.4 98L61.2 40C60.7 33 59 27 59 19C59 11 60.8 7 64 7Z" fill="#E8C987" />
+    <rect x="62.1" y="12.5" width="3.8" height="15" rx="1.9" fill="#090A0D" />
+  </g>
+  <text x="104" y="47" fill="#F5F2EB" font-family="'Unbounded', system-ui, sans-serif" font-size="22" font-weight="700" letter-spacing="1.4">ІМПЕРІЯ ВИШИВКИ</text>
+  <text x="105" y="70" fill="#D4AD63" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="500" letter-spacing="2.5">INDUSTRIAL EMBROIDERY ATELIER · KYIV</text>
+</svg>

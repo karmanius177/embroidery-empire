@@ -1,0 +1,27 @@
+{
+  "name": "imperia-vyshyvky",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Імперія Вишивки — Modern Mobile-First WebGL Atelier Website powered by Vite 8 (Rolldown + Oxc)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "oxlint",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
+  },
+  "dependencies": {
+    "three": "^0.160.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/three": "^0.160.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
