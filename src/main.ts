@@ -762,7 +762,7 @@ class EmbroideryEmpireApp {
           <li class="flex h-[4.5rem] w-[9.5rem] shrink-0 items-center justify-center rounded-[6px] border border-line bg-logo-card px-4 py-[0.7rem] sm:h-[5.25rem] sm:w-[11.5rem] sm:px-5 sm:py-[0.85rem]">
             <img
               src="${escapeHtml(assetUrl(logo.src))}"
-              alt="${isDuplicate ? '' : escapeHtml(logo.name)}"
+              alt="${escapeHtml(logo.name)}"
               width="${logo.w}"
               height="${logo.h}"
               loading="lazy"

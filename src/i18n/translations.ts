@@ -148,9 +148,9 @@ export interface TranslationBundle {
 export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
   uk: {
     meta: {
-      title: 'Імперія Вишивки — машинна вишивка на одязі та шеврони на замовлення в Києві',
+      title: 'Імперія Вишивки — машинна вишивка та шеврони у Києві',
       description:
-        'Замовити машинну вишивку онлайн з доставкою по Україні. Нашивки та шеврони з лазерною обрізкою, вишивка на одязі, крої та пошиття з вишивкою. Безкоштовна візуалізація за 15 хвилин. Опт від 10 шт.',
+        'Машинна вишивка на одязі, крої та шеврони з лазерною обрізкою. Безкоштовна візуалізація за 15 хв. Опт від 10 шт, доставка по Україні.',
       ogLocale: 'uk_UA',
     },
     brandName: 'Імперія Вишивки',
@@ -385,9 +385,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
 
   ru: {
     meta: {
-      title: 'Империя Вышивки — машинная вышивка на одежде и шевроны на заказ в Киеве',
+      title: 'Империя Вышивки — машинная вышивка и шевроны в Киеве',
       description:
-        'Заказать машинную вышивку онлайн с доставкой по Украине. Нашивки и шевроны с лазерной обрезкой, вышивка на одежде, крое и пошив с вышивкой. Бесплатная визуализация за 15 минут. Опт от 10 шт.',
+        'Машинная вышивка на одежде, крое и шевроны с лазерной резкой. Бесплатная визуализация за 15 мин. Опт от 10 шт, доставка по Украине.',
       ogLocale: 'ru_UA',
     },
     brandName: 'Империя Вышивки',
@@ -618,9 +618,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
 
   en: {
     meta: {
-      title: 'Embroidery Empire — Custom Machine Embroidery & Patches in Kyiv',
+      title: 'Embroidery Empire — Custom Machine Embroidery & Patches',
       description:
-        'Order custom machine embroidery online with delivery across Ukraine. Laser-cut Velcro patches, apparel embroidery, and cut-and-sew production. Free preview in 15 minutes. Wholesale from 10 pcs.',
+        'Custom machine embroidery on apparel and laser-cut Velcro patches in Ukraine. Free 15-minute visual preview. Wholesale from 10 pcs.',
       ogLocale: 'en_US',
     },
     brandName: 'Embroidery Empire',
