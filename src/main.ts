@@ -15,22 +15,24 @@ const SUPPORTED_LOCALES: Locale[] = ['uk', 'ru', 'en'];
 type ThemePreference = 'system' | 'light' | 'dark';
 const SUPPORTED_THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 
+const SITE_URL = 'https://karmanius177.github.io/embroidery-empire/';
+
 const CLIENT_LOGOS = [
-  { name: 'Укрзалізниця', src: '/images/clients/01-uz.png' },
-  { name: 'ФК Металіст 1925', src: '/images/clients/02-metalist-1925.png' },
-  { name: 'КОЛО.ТБ', src: '/images/clients/03-kolo-tv.png' },
-  { name: 'PromoRepublic', src: '/images/clients/04-promorepublic.png' },
-  { name: 'Національний комітет ВГО', src: '/images/clients/05-nk-vgo.png' },
-  { name: 'Cosmonova | Net', src: '/images/clients/06-cosmonova.png' },
-  { name: 'Sayana Bali Spa', src: '/images/clients/07-sayana.png' },
-  { name: 'FBN Україна', src: '/images/clients/08-fbn.png' },
-  { name: 'Legion Building', src: '/images/clients/09-legion-building.png' },
-  { name: 'Граніт Служба Охорони', src: '/images/clients/10-granit.png' },
-  { name: 'ITIS', src: '/images/clients/11-itis.png' },
-  { name: 'РегіонБуд', src: '/images/clients/12-regionbud.png' },
-  { name: 'Broshisha Hookah Store', src: '/images/clients/13-broshisha.png' },
-  { name: 'Bobath Center', src: '/images/clients/14-bobath.png' },
-  { name: 'MD Fashion', src: '/images/clients/15-md-fashion.png' },
+  { name: 'Укрзалізниця', src: '/images/clients/01-uz.png', w: 226, h: 98 },
+  { name: 'ФК Металіст 1925', src: '/images/clients/02-metalist-1925.png', w: 94, h: 112 },
+  { name: 'КОЛО.ТБ', src: '/images/clients/03-kolo-tv.png', w: 218, h: 76 },
+  { name: 'PromoRepublic', src: '/images/clients/04-promorepublic.png', w: 198, h: 80 },
+  { name: 'Національний комітет ВГО', src: '/images/clients/05-nk-vgo.png', w: 90, h: 112 },
+  { name: 'Cosmonova | Net', src: '/images/clients/06-cosmonova.png', w: 220, h: 46 },
+  { name: 'Sayana Bali Spa', src: '/images/clients/07-sayana.png', w: 216, h: 90 },
+  { name: 'FBN Україна', src: '/images/clients/08-fbn.png', w: 222, h: 92 },
+  { name: 'Legion Building', src: '/images/clients/09-legion-building.png', w: 130, h: 112 },
+  { name: 'Граніт Служба Охорони', src: '/images/clients/10-granit.png', w: 93, h: 112 },
+  { name: 'ITIS', src: '/images/clients/11-itis.png', w: 196, h: 96 },
+  { name: 'РегіонБуд', src: '/images/clients/12-regionbud.png', w: 224, h: 106 },
+  { name: 'Broshisha Hookah Store', src: '/images/clients/13-broshisha.png', w: 113, h: 112 },
+  { name: 'Bobath Center', src: '/images/clients/14-bobath.png', w: 207, h: 112 },
+  { name: 'MD Fashion', src: '/images/clients/15-md-fashion.png', w: 186, h: 72 },
 ] as const;
 
 function detectInitialTheme(): ThemePreference {
@@ -387,10 +389,7 @@ class EmbroideryEmpireApp {
     document.documentElement.lang = locale;
     document.title = t.meta.title;
 
-    const canonicalUrl =
-      locale === 'uk'
-        ? 'https://www.imperia-vyshyvky.com.ua/'
-        : `https://www.imperia-vyshyvky.com.ua/?lang=${locale}`;
+    const canonicalUrl = locale === 'uk' ? SITE_URL : `${SITE_URL}?lang=${locale}`;
 
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
     document.getElementById('seo-canonical')?.setAttribute('href', canonicalUrl);
@@ -408,11 +407,11 @@ class EmbroideryEmpireApp {
         '@graph': [
           {
             '@type': 'Organization',
-            '@id': 'https://www.imperia-vyshyvky.com.ua/#organization',
+            '@id': `${SITE_URL}#organization`,
             name: t.brandName,
             alternateName: ['Імперія Вишивки', 'Империя Вышивки', 'Embroidery Empire'],
             url: canonicalUrl,
-            logo: 'https://www.imperia-vyshyvky.com.ua/brand/logo-site.svg',
+            logo: `${SITE_URL}brand/logo-site.svg`,
             sameAs: [
               'https://t.me/+380965084889',
               'https://wa.me/+380965084889',
@@ -428,11 +427,11 @@ class EmbroideryEmpireApp {
           },
           {
             '@type': 'LocalBusiness',
-            '@id': 'https://www.imperia-vyshyvky.com.ua/#localbusiness',
+            '@id': `${SITE_URL}#localbusiness`,
             name: t.brandName,
             url: canonicalUrl,
             telephone: '+380965084889',
-            image: 'https://www.imperia-vyshyvky.com.ua/og-preview.jpg',
+            image: `${SITE_URL}og-preview.jpg`,
             priceRange: '$$',
             areaServed: 'UA',
             address: {
@@ -573,15 +572,19 @@ class EmbroideryEmpireApp {
     const grid = document.getElementById('portfolio-grid');
     if (!grid) return;
     grid.innerHTML = t.portfolio.items
-      .map(
-        (item) => `
+      .map((item) => {
+        const src640 = assetUrl(item.image);
+        const src400 = assetUrl(item.image.replace(/\.jpg$/, '-400w.jpg'));
+        return `
         <figure class="group/card m-0 flex flex-col gap-[0.85rem]">
           <div class="aspect-[4/3] overflow-hidden rounded-[6px] border border-line bg-surface">
             <img
-              src="${escapeHtml(assetUrl(item.image))}"
+              src="${escapeHtml(src640)}"
+              srcset="${escapeHtml(src400)} 400w, ${escapeHtml(src640)} 640w"
+              sizes="(min-width: 68rem) 380px, (min-width: 44rem) 46vw, 94vw"
               alt="${escapeHtml(item.alt)}"
-              width="800"
-              height="600"
+              width="640"
+              height="480"
               loading="lazy"
               decoding="async"
               class="block size-full object-cover object-[center_22%] transition-transform duration-500 ease-expo group-hover/card:scale-[1.03]"
@@ -591,8 +594,8 @@ class EmbroideryEmpireApp {
             <h3 class="mb-1 font-display text-[1.32rem] font-semibold">${escapeHtml(item.title)}</h3>
             <p class="m-0 text-[0.86rem] leading-[1.5] text-ink-muted">${escapeHtml(item.description)}</p>
           </figcaption>
-        </figure>`,
-      )
+        </figure>`;
+      })
       .join('');
   }
 
@@ -760,6 +763,8 @@ class EmbroideryEmpireApp {
             <img
               src="${escapeHtml(assetUrl(logo.src))}"
               alt="${isDuplicate ? '' : escapeHtml(logo.name)}"
+              width="${logo.w}"
+              height="${logo.h}"
               loading="lazy"
               decoding="async"
               class="block h-auto max-h-full w-auto max-w-full object-contain mix-blend-multiply contrast-[1.08] saturate-[1.06]"
@@ -956,6 +961,13 @@ class EmbroideryEmpireApp {
 
       try {
         const res = await submitEmbroideryLead(payload);
+        const gtagFn = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+        if (typeof gtagFn === 'function') {
+          gtagFn('event', 'generate_lead', {
+            currency: 'UAH',
+            service: this.selectedServiceId ?? 'general',
+          });
+        }
         form.hidden = true;
         if (successPanel) {
           successPanel.hidden = false;

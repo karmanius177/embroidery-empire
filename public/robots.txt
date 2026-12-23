@@ -1,4 +1,4 @@
-# robots.txt — Імперія Вишивки (https://www.imperia-vyshyvky.com.ua/)
+# robots.txt — Імперія Вишивки (https://karmanius177.github.io/embroidery-empire/)
 # Configured for classic Search Engines (Google, Bing) & AI Search / Answer Engines (GEO)
 
 User-agent: *
@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://www.imperia-vyshyvky.com.ua/sitemap.xml
+Sitemap: https://karmanius177.github.io/embroidery-empire/sitemap.xml
