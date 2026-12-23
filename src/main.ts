@@ -81,8 +81,8 @@ const SOCIAL_STACK_STYLES: Record<
   dock: {
     group:
       'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(243,239,232,0.28)] text-[#f3efe8] divide-x divide-[rgba(243,239,232,0.22)]',
-    btn: 'inline-flex h-[2.45rem] w-[2.35rem] min-h-[2.45rem] min-w-[2.35rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.1)]',
-    iconSize: 15,
+    btn: 'inline-flex h-[3.15rem] w-[2.65rem] min-h-[3.15rem] min-w-[2.65rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.1)]',
+    iconSize: 17,
   },
 };
 
