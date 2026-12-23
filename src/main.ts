@@ -15,6 +15,77 @@ const SUPPORTED_LOCALES: Locale[] = ['uk', 'ru', 'en'];
 type ThemePreference = 'system' | 'light' | 'dark';
 const SUPPORTED_THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 
+const SOCIAL_CHANNELS = [
+  {
+    name: 'Telegram',
+    href: 'https://t.me/+380965084889',
+    external: true,
+    hoverClass: 'hover:text-[#229ed9]',
+    svgPath:
+      'M21.2 4.6 2.9 11.7c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.9-6.9c.5-.3 1-.1.6.2l-8.8 8-.3 4.8c.5 0 .7-.2 1-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.9-1.1Z',
+  },
+  {
+    name: 'WhatsApp',
+    href: 'https://wa.me/+380965084889',
+    external: true,
+    hoverClass: 'hover:text-[#1fa855]',
+    svgPath:
+      'M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3a8.2 8.2 0 1 1 6.9 3.8Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4 0-.5.2-.7l.4-.5.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7a9.7 9.7 0 0 0 3.7 3.3c1.4.6 1.9.6 2.6.5.4-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2-.2-.2-.4-.3Z',
+  },
+  {
+    name: 'Viber',
+    href: 'viber://chat?number=%2B380965084889',
+    external: false,
+    hoverClass: 'hover:text-[#7360f2]',
+    svgPath:
+      'M11.4 2C6.4 2 2.5 5.4 2.5 10c0 2.5 1.1 4.8 3 6.3v3.5c0 .4.5.6.8.4l2.9-2c.7.2 1.5.3 2.2.3 5 0 8.9-3.4 8.9-8.5S16.4 2 11.4 2Zm.2 1.8c4 0 7.1 2.7 7.1 6.2 0 3.6-3.1 6.7-7.1 6.7-.8 0-1.5-.1-2.3-.3l-.4-.1-1.7 1.2v-2.1l-.3-.3C5.2 14 4.3 12.1 4.3 10c0-3.5 3.2-6.2 7.3-6.2Zm-.1 1.6a.5.5 0 0 0 0 1c2.2 0 3.9 1.6 4 3.8a.5.5 0 0 0 1 0c0-2.7-2.2-4.8-5-4.8Zm0 1.8a.5.5 0 0 0 0 1c1.2 0 2.1.9 2.2 2a.5.5 0 0 0 1 0c0-1.7-1.4-3-3.2-3Zm-2.5.4c-.4 0-.9.3-1.2.7-.3.4-.4.9-.2 1.5.6 1.7 2.4 3.5 4.2 4.2.6.2 1.1.1 1.5-.2.4-.3.7-.8.7-1.2 0-.3-.2-.5-.4-.6l-1.3-.7c-.3-.2-.6-.1-.8.1l-.4.4c-.1.1-.3.2-.5.1-.9-.4-1.6-1.1-2-2-.1-.2 0-.4.1-.5l.4-.4c.2-.2.3-.5.1-.8l-.7-1.3c-.1-.2-.3-.4-.5-.3Z',
+  },
+] as const;
+
+type SocialStackVariant = 'header' | 'hero' | 'banner' | 'surface' | 'dialog' | 'dock';
+
+const SOCIAL_STACK_STYLES: Record<
+  SocialStackVariant,
+  { group: string; btn: string; iconSize: number }
+> = {
+  header: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(247,244,238,0.22)] bg-[rgba(247,244,238,0.08)] text-[#f7f4ee] divide-x divide-[rgba(247,244,238,0.18)] group-[.is-over-sheet]/header:border-line group-[.is-over-sheet]/header:bg-surface group-[.is-over-sheet]/header:text-ink group-[.is-over-sheet]/header:divide-line',
+    btn: 'inline-flex h-[2.3rem] w-[2.35rem] min-h-[2.3rem] min-w-[2.35rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(247,244,238,0.14)] group-[.is-over-sheet]/header:hover:bg-surface-muted max-[30rem]:h-[2.15rem] max-[30rem]:w-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:min-w-[2.15rem]',
+    iconSize: 15,
+  },
+  hero: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-line-strong bg-surface text-ink divide-x divide-line-strong',
+    btn: 'inline-flex h-[3.1rem] w-[2.95rem] min-h-[3.1rem] min-w-[2.95rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-surface-muted max-[44rem]:h-[2.7rem] max-[44rem]:w-[2.55rem] max-[44rem]:min-h-[2.7rem] max-[44rem]:min-w-[2.55rem]',
+    iconSize: 17,
+  },
+  banner: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(243,239,232,0.28)] bg-[rgba(243,239,232,0.06)] text-[#f3efe8] divide-x divide-[rgba(243,239,232,0.22)]',
+    btn: 'inline-flex h-[3.1rem] w-[2.9rem] min-h-[3.1rem] min-w-[2.9rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.12)] max-[44rem]:h-[2.7rem] max-[44rem]:w-[2.5rem] max-[44rem]:min-h-[2.7rem] max-[44rem]:min-w-[2.5rem]',
+    iconSize: 17,
+  },
+  surface: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-line-strong bg-surface text-ink divide-x divide-line-strong',
+    btn: 'inline-flex h-[2.85rem] w-[2.85rem] min-h-[2.85rem] min-w-[2.85rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-surface-muted max-[30rem]:h-[2.65rem] max-[30rem]:w-[2.5rem] max-[30rem]:min-h-[2.65rem] max-[30rem]:min-w-[2.5rem]',
+    iconSize: 17,
+  },
+  dialog: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-line-strong bg-surface text-ink divide-x divide-line-strong',
+    btn: 'inline-flex h-[2.55rem] w-[2.6rem] min-h-[2.55rem] min-w-[2.6rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-surface-muted',
+    iconSize: 16,
+  },
+  dock: {
+    group:
+      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(243,239,232,0.28)] text-[#f3efe8] divide-x divide-[rgba(243,239,232,0.22)]',
+    btn: 'inline-flex h-[2.45rem] w-[2.35rem] min-h-[2.45rem] min-w-[2.35rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.1)]',
+    iconSize: 15,
+  },
+};
+
 const SITE_URL = 'https://karmanius177.github.io/embroidery-empire/';
 
 const CLIENT_LOGOS = [
@@ -179,6 +250,7 @@ class EmbroideryEmpireApp {
       });
     }
 
+    this.renderSocialStacks();
     this.bindThemeSwitcher();
     this.bindQuoteDialog();
     this.bindLanguageAndRuler();
@@ -188,6 +260,30 @@ class EmbroideryEmpireApp {
     this.bindForm();
     this.applyTheme(this.theme);
     this.applyLocale(this.locale, false);
+  }
+
+  private renderSocialStacks(): void {
+    document.querySelectorAll<HTMLElement>('[data-social-stack]').forEach((slot) => {
+      const variant = (slot.dataset.socialStack as SocialStackVariant) || 'surface';
+      const cfg = SOCIAL_STACK_STYLES[variant] ?? SOCIAL_STACK_STYLES.surface;
+      slot.className = cfg.group;
+      slot.setAttribute('role', 'group');
+      slot.setAttribute('aria-label', 'Telegram, WhatsApp, Viber');
+      slot.innerHTML = SOCIAL_CHANNELS.map(
+        (ch) => `
+          <a
+            href="${ch.href}"
+            ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+            class="${cfg.btn} ${ch.hoverClass}"
+            aria-label="${ch.name}"
+            title="${ch.name}"
+          >
+            <svg viewBox="0 0 24 24" width="${cfg.iconSize}" height="${cfg.iconSize}" fill="currentColor" aria-hidden="true">
+              <path d="${ch.svgPath}" />
+            </svg>
+          </a>`,
+      ).join('');
+    });
   }
 
   private resolveIsDarkTheme(): boolean {
