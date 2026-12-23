@@ -530,11 +530,13 @@ class EmbroideryEmpireApp {
             image: `${SITE_URL}og-preview.jpg`,
             priceRange: '$$',
             areaServed: 'UA',
+            hasMap: 'https://maps.app.goo.gl/BtSeLofKqvgFSA7s9?g_st=it',
             address: {
               '@type': 'PostalAddress',
               streetAddress: 'вулиця Тарасівська, 32',
               addressLocality: 'Bucha',
               addressRegion: 'Kyiv Oblast',
+              postalCode: '08292',
               addressCountry: 'UA',
             },
           },
