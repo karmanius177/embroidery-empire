@@ -80,7 +80,9 @@ const SOCIAL_STACK_STYLES: Record<
   },
 };
 
-const SITE_URL = 'https://karmanius177.github.io/embroidery-empire/';
+const SITE_URL = (
+  (import.meta.env.VITE_SITE_URL as string | undefined) || 'https://www.imperia-vyshyvky.com.ua/'
+).replace(/\/?$/, '/');
 
 const CLIENT_LOGOS = [
   { name: 'Укрзалізниця', src: '/images/clients/01-uz.png', w: 226, h: 98 },

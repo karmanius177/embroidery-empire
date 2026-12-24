@@ -1,6 +1,23 @@
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, type Plugin } from 'vite';
 
+const SITE_URL = (process.env.VITE_SITE_URL || 'https://www.imperia-vyshyvky.com.ua/').replace(
+  /\/?$/,
+  '/',
+);
+const ROBOTS_META =
+  process.env.VITE_ROBOTS ||
+  'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+
+function siteEnvPlugin(): Plugin {
+  return {
+    name: 'site-env-html-replace',
+    transformIndexHtml(html) {
+      return html.replaceAll('%SITE_URL%', SITE_URL).replaceAll('%ROBOTS%', ROBOTS_META);
+    },
+  };
+}
+
 function inlineCssPlugin(): Plugin {
   return {
     name: 'inline-built-css',
@@ -35,7 +52,7 @@ function inlineCssPlugin(): Plugin {
 
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
-  plugins: [tailwindcss(), inlineCssPlugin()],
+  plugins: [siteEnvPlugin(), tailwindcss(), inlineCssPlugin()],
   build: {
     target: 'esnext',
     minify: true,

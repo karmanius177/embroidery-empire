@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy (Staging GH Pages + Production Cloudflare Pages)
 
 on:
   push:
@@ -15,7 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # 1. Staging / Testing on GitHub Pages (noindex, /embroidery-empire/)
+  build-staging:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,12 +28,14 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build for GitHub Pages
+      - name: Build Staging (GitHub Pages)
         env:
           VITE_BASE: /embroidery-empire/
+          VITE_SITE_URL: https://karmanius177.github.io/embroidery-empire/
+          VITE_ROBOTS: noindex, nofollow
           VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
         run: npm run build
-      - name: Prerender language versions (uk, ru, en)
+      - name: Prerender Staging (uk, ru, en)
         env:
           VITE_BASE: /embroidery-empire/
         run: |
@@ -58,13 +61,58 @@ jobs:
         with:
           path: dist
 
-  deploy:
+  deploy-staging:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: build-staging
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Deploy to GitHub Pages (Staging)
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # 2. Production on Cloudflare Pages (www.imperia-vyshyvky.com.ua, index/follow)
+  deploy-production:
+    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build Production (www.imperia-vyshyvky.com.ua)
+        env:
+          VITE_BASE: /
+          VITE_SITE_URL: https://www.imperia-vyshyvky.com.ua/
+          VITE_ROBOTS: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
+          VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
+        run: npm run build
+      - name: Prerender Production (uk, ru, en)
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          SERVER_PID=$!
+          sleep 3
+          for l in uk ru en; do
+            google-chrome --headless=new --no-sandbox --virtual-time-budget=5000 \
+              --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost" \
+              --dump-dom "http://localhost:4173/?lang=$l" \
+              | perl -0pe 's/<canvas.*?<\/canvas>//gs' > "/tmp/$l.html"
+            grep -q 'review-card' "/tmp/$l.html"
+          done
+          kill $SERVER_PID || true
+          mkdir -p dist/ru dist/en
+          cp /tmp/uk.html dist/index.html
+          cp /tmp/ru.html dist/ru/index.html
+          cp /tmp/en.html dist/en/index.html
+      - name: Deploy to Cloudflare Pages (Production)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 7a531cc118377e704f7c9c17613e6e49
+          command: pages deploy dist --project-name=imperia-vyshyvky --branch=main
