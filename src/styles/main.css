@@ -6,7 +6,7 @@
 @theme inline {
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --color-canvas: var(--canvas-bg);
   --color-surface: var(--surface-card);
@@ -16,6 +16,7 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-fill: var(--accent-fill);
   --color-accent-hover: var(--accent-hover);
   --color-banner: var(--banner-bg);
   --color-logo-card: var(--logo-card-bg);
@@ -46,8 +47,10 @@
 
   --accent-light: #b8291e;
   --accent-dark: #e04638;
+  --accent-fill-light: #b8291e;
+  --accent-fill-dark: #d13a2d;
   --accent-hover-light: #992017;
-  --accent-hover-dark: #ee584a;
+  --accent-hover-dark: #e04638;
 
   --banner-bg-light: #181614;
   --banner-bg-dark: #1f1d1a;
@@ -60,6 +63,7 @@
   --line: light-dark(var(--line-light), var(--line-dark));
   --line-strong: light-dark(var(--line-strong-light), var(--line-strong-dark));
   --accent: light-dark(var(--accent-light), var(--accent-dark));
+  --accent-fill: light-dark(var(--accent-fill-light), var(--accent-fill-dark));
   --accent-hover: light-dark(var(--accent-hover-light), var(--accent-hover-dark));
   --banner-bg: light-dark(var(--banner-bg-light), var(--banner-bg-dark));
   --logo-card-bg: light-dark(#ffffff, #eae7df);
@@ -160,19 +164,13 @@
     display: none;
   }
 
-  /* Zero-Latency Hardware SVG Embroidery Needle Cursor (Desktop Fine Pointer Only) */
+  /* Zero-Latency Hardware SVG Embroidery Needle Cursor on Hero Textile (Desktop Fine Pointer Only) */
   @media (hover: hover) and (pointer: fine) {
-    html,
-    body {
+    .experience-runway {
       cursor:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M21 21 C25 25 27 29 31 28' stroke='%23c92e22' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M1.2 1.2 L20.8 19.2 C22.1 20.4 22.4 22.1 21.5 23 C20.6 23.9 18.9 23.6 17.7 22.3 L1.2 1.2 Z' fill='%23ece8e0' stroke='%23141311' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cellipse cx='19.3' cy='20.5' rx='0.9' ry='2' transform='rotate(-45 19.3 20.5)' fill='%23141311'/%3E%3Ccircle cx='20' cy='21.2' r='0.95' fill='%23c92e22'/%3E%3C/svg%3E")
           1 1,
         auto;
-    }
-
-    input,
-    textarea {
-      cursor: text;
     }
   }
 }
@@ -255,7 +253,9 @@
     --line-strong: rgba(247, 244, 238, 0.38);
     --surface-card: rgba(247, 244, 238, 0.09);
     --surface-muted: rgba(247, 244, 238, 0.18);
-    --accent: #e04638;
+    --accent: #ee584a;
+    --accent-fill: #d13a2d;
+    --accent-hover: #b8291e;
     text-shadow: 0 1px 14px rgba(12, 11, 10, 0.48);
   }
 
@@ -389,32 +389,29 @@
       transition-duration: 0.1s;
     }
   }
-
-  /* Native :user-invalid / :user-valid Accessible Form Feedback */
-  .field :is(input:user-invalid, .user-invalid-fallback) {
-    border-color: var(--status-err);
-    background: var(--status-err-bg);
-  }
-
-  .field:has(:is(input:user-invalid, .user-invalid-fallback)) .error-msg {
-    display: block;
-  }
-
-  .field :is(input:user-valid, .user-valid-fallback):not(:placeholder-shown) {
-    border-color: var(--status-ok);
-  }
 }
 
-/* Custom Hardware Needle Pointer Cursor (overrides Tailwind's cursor-pointer utility) */
+/* Unlayered Native :user-invalid / :user-valid Accessible Form Feedback
+   (Must stay unlayered so it overrides Tailwind @layer utilities `hidden` and `border-line-strong`) */
+.field :is(input:user-invalid, textarea:user-invalid, .user-invalid-fallback) {
+  border-color: var(--status-err);
+  background: var(--status-err-bg);
+}
+
+.field:has(:is(input:user-invalid, textarea:user-invalid, .user-invalid-fallback)) .error-msg {
+  display: block;
+}
+
+.field :is(input:user-valid, textarea:user-valid, .user-valid-fallback):not(:placeholder-shown) {
+  border-color: var(--status-ok);
+}
+
+/* Custom Hardware Needle Pointer Cursor inside Hero (Desktop Fine Pointer Only) */
 @layer utilities {
   @media (hover: hover) and (pointer: fine) {
-    a,
-    button,
-    summary,
-    label[for],
-    [role='button'],
-    [role='option'],
-    .cursor-pointer {
+    .experience-runway a,
+    .experience-runway button,
+    .experience-runway .cursor-pointer {
       cursor:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Cpath d='M21 21 C25 24 27 29 31 27' stroke='%23e04638' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M1.2 1.2 L20.8 19.2 C22.1 20.4 22.4 22.1 21.5 23 C20.6 23.9 18.9 23.6 17.7 22.3 L1.2 1.2 Z' fill='%23ffffff' stroke='%23141311' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cellipse cx='19.3' cy='20.5' rx='0.9' ry='2' transform='rotate(-45 19.3 20.5)' fill='%23141311'/%3E%3Ccircle cx='20' cy='21.2' r='1.1' fill='%23e04638'/%3E%3Ccircle cx='1.6' cy='1.6' r='1.3' fill='%23e04638'/%3E%3C/svg%3E")
           1 1,

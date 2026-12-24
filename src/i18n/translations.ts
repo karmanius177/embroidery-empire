@@ -54,6 +54,12 @@ export interface TranslationBundle {
     themeSystem: string;
     themeLight: string;
     themeDark: string;
+    navPortfolio: string;
+    navReviews: string;
+    navFaq: string;
+    navContacts: string;
+    menuAria: string;
+    skipToContent: string;
   };
   scene: {
     orbitHint: string;
@@ -85,6 +91,7 @@ export interface TranslationBundle {
   portfolio: {
     title: string;
     subtitle: string;
+    itemCta: string;
     items: PortfolioWorkItem[];
   };
   proof: {
@@ -98,6 +105,7 @@ export interface TranslationBundle {
   reviews: {
     title: string;
     subtitle: string;
+    googleBadge: string;
     prevAria: string;
     nextAria: string;
     items: ReviewItem[];
@@ -116,6 +124,8 @@ export interface TranslationBundle {
     phoneLabel: string;
     phonePlaceholder: string;
     phoneError: string;
+    commentLabel: string;
+    commentPlaceholder: string;
     submitBtn: string;
     submittingBtn: string;
     reassuranceNote: string;
@@ -148,9 +158,9 @@ export interface TranslationBundle {
 export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
   uk: {
     meta: {
-      title: 'Імперія Вишивки — машинна вишивка та шеврони у Києві',
+      title: 'Машинна вишивка на замовлення у Києві — Імперія Вишивки',
       description:
-        'Машинна вишивка на одязі, крої та шеврони з лазерною обрізкою. Безкоштовна візуалізація за 15 хв. Опт від 10 шт, доставка по Україні.',
+        'Машинна вишивка на одязі, крої та шеврони з лазерною обрізкою. Безкоштовна візуалізація за 15 хв у робочий час. Опт від 10 шт, доставка по Україні.',
       ogLocale: 'uk_UA',
     },
     brandName: 'Імперія Вишивки',
@@ -161,20 +171,26 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       themeSystem: 'Системна',
       themeLight: 'Світла',
       themeDark: 'Темна',
+      navPortfolio: 'Роботи',
+      navReviews: 'Відгуки',
+      navFaq: 'Запитання',
+      navContacts: 'Контакти',
+      menuAria: 'Меню навігації',
+      skipToContent: 'Перейти до вмісту',
     },
     scene: {
       orbitHint: 'Гортайте вниз',
       credit: 'Фото: Ridni Store',
       beat1: {
-        title: 'Замовити вишивку онлайн з доставкою по Україні',
-        lead: 'Нашивки та шеврони, вишивка на одязі й пошиття з вишивкою. Безкоштовно покажемо, яким буде замовлення, і назвемо ціну вже за 15 хвилин.',
+        title: 'Машинна вишивка та шеврони на замовлення',
+        lead: 'Нашивки та шеврони, вишивка на одязі й пошиття з вишивкою з доставкою по Україні. Безкоштовно покажемо візуалізацію та назвемо ціну за 15 хвилин у робочий час.',
         cta: 'Замовити візуалізацію',
-        trustStrip: ['Готово за 15 хв', 'Опт від 10 шт', 'Доставка по Україні'],
+        trustStrip: ['Візуалізація за 15 хв', 'Опт від 10 шт', 'Доставка по Україні'],
         tagLabel: 'Візуалізація',
         tagValue: 'Безкоштовно за 15 хв',
       },
       beat2: {
-        title: 'Підлаштуємо асортимент під ваші потреби',
+        title: 'Що ми вишиваємо',
         lead: 'Вишиваємо на ваших речах або підбираємо одяг із нашого каталогу — худі, футболки, поло, кепки, рюкзаки, рушники та халати.',
         tagLabel: 'Тиражі',
         tagValue: 'Від 1 речі та опт від 10 шт',
@@ -202,7 +218,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
       },
       beat3: {
-        title: 'Втілимо в життя будь-яку ідею',
+        title: 'Як проходить замовлення',
         lead: 'Не потрібен готовий макет: достатньо фото, картинки або малюнка на папері.',
         cta: 'Розповісти про ідею',
         tagLabel: 'Гарантія',
@@ -232,8 +248,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       },
     },
     portfolio: {
-      title: 'Подивіться деякі з наших робіт',
+      title: 'Приклади робіт із нашого цеху',
       subtitle: 'Реальні замовлення нашого цеху — від іменних нашивок до колекційного одягу.',
+      itemCta: 'Хочу схоже',
       items: [
         {
           image: '/images/gallery/01-olympic-patches.jpg',
@@ -299,6 +316,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     reviews: {
       title: 'Що кажуть клієнти, які вже зробили замовлення',
       subtitle: 'Реальні повідомлення від замовників після отримання готових виробів.',
+      googleBadge: '4,4 ★ у Google · 21 відгук',
       prevAria: 'Попередній відгук',
       nextAria: 'Наступний відгук',
       items: [
@@ -334,7 +352,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         {
           q: 'Що робити, якщо немає готового макета?',
-          a: 'Просто надішліть фото, картинку або малюнок на папері. Ми самі підготуємо макет і безкоштовно покажемо візуалізацію за 15 хвилин.',
+          a: 'Просто надішліть фото, картинку або малюнок на папері. Ми самі підготуємо макет і безкоштовно покажемо візуалізацію за 15 хвилин у робочий час.',
         },
         {
           q: 'Вишиваєте на нашому одязі чи можете підібрати свій?',
@@ -348,17 +366,19 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     form: {
       title: 'Розрахунок вартості',
-      subtitle: 'Дізнайтесь вартість вашого замовлення протягом 15 хвилин.',
+      subtitle: 'Дізнайтесь вартість вашого замовлення протягом 15 хвилин у робочий час.',
       phoneLabel: 'Номер телефону',
-      phonePlaceholder: '+38 (0__) ___-__-__',
+      phonePlaceholder: '+380 96 123 45 67',
       phoneError: 'Введіть коректний номер телефону, наприклад +380965084889.',
+      commentLabel: 'Що вишиваємо? (необов’язково)',
+      commentPlaceholder: 'Наприклад: 30 шевронів 8×8 см, логотип є',
       submitBtn: 'Надіслати',
       submittingBtn: 'Надсилаємо...',
       reassuranceNote: 'Зателефонуємо або напишемо в Telegram · Візуалізація безкоштовна',
-      directMessengerPrompt: 'Або напишіть нам напряму',
+      directMessengerPrompt: 'Маєте фото чи логотип? Надішліть у Telegram',
       successTitle: 'Дякуємо, заявку прийнято!',
       successText:
-        'Ми зв’яжемося з вами протягом 15 хвилин, покажемо візуалізацію та назвемо точну вартість.',
+        'Зв’яжемося протягом 15 хвилин у робочий час (Пн–Пт 09:30–19:00). Заявки, надіслані пізніше, опрацюємо наступного робочого дня.',
       referenceLabel: 'Номер заявки',
       resetBtn: 'Надіслати ще раз',
       errorBanner: 'Не вдалося надіслати. Зателефонуйте нам або напишіть у Telegram.',
@@ -385,9 +405,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
 
   ru: {
     meta: {
-      title: 'Империя Вышивки — машинная вышивка и шевроны в Киеве',
+      title: 'Машинная вышивка на заказ в Киеве — Империя Вышивки',
       description:
-        'Машинная вышивка на одежде, крое и шевроны с лазерной резкой. Бесплатная визуализация за 15 мин. Опт от 10 шт, доставка по Украине.',
+        'Машинная вышивка на одежде, крое и шевроны с лазерной резкой. Бесплатная визуализация за 15 мин в рабочее время. Опт от 10 шт, доставка по Украине.',
       ogLocale: 'ru_UA',
     },
     brandName: 'Империя Вышивки',
@@ -398,20 +418,26 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       themeSystem: 'Системная',
       themeLight: 'Светлая',
       themeDark: 'Темная',
+      navPortfolio: 'Работы',
+      navReviews: 'Отзывы',
+      navFaq: 'Вопросы',
+      navContacts: 'Контакты',
+      menuAria: 'Меню навигации',
+      skipToContent: 'Перейти к содержимому',
     },
     scene: {
       orbitHint: 'Листайте вниз',
       credit: 'Фото: Ridni Store',
       beat1: {
-        title: 'Заказать вышивку онлайн с доставкой по Украине',
-        lead: 'Нашивки и шевроны, вышивка на одежде и пошив с вышивкой. Бесплатно покажем, каким будет заказ, и назовем цену уже через 15 минут.',
+        title: 'Машинная вышивка и шевроны на заказ',
+        lead: 'Нашивки и шевроны, вышивка на одежде и пошив с вышивкой с доставкой по Украине. Бесплатно покажем визуализацию и назовем цену за 15 минут в рабочее время.',
         cta: 'Заказать визуализацию',
-        trustStrip: ['Готово за 15 мин', 'Опт от 10 шт', 'Доставка по Украине'],
+        trustStrip: ['Визуализация за 15 мин', 'Опт от 10 шт', 'Доставка по Украине'],
         tagLabel: 'Визуализация',
         tagValue: 'Бесплатно за 15 мин',
       },
       beat2: {
-        title: 'Подстроим ассортимент под ваши задачи',
+        title: 'Что мы вышиваем',
         lead: 'Вышиваем на ваших вещах или подбираем одежду из нашего каталога — худи, футболки, поло, кепки, рюкзаки, полотенца и халаты.',
         tagLabel: 'Тиражи',
         tagValue: 'От 1 вещи и опт от 10 шт',
@@ -439,7 +465,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
       },
       beat3: {
-        title: 'Воплотим в жизнь любую идею',
+        title: 'Как проходит заказ',
         lead: 'Готовый макет не нужен: достаточно фото, картинки или рисунка на бумаге.',
         cta: 'Рассказать об идее',
         tagLabel: 'Гарантия',
@@ -469,8 +495,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       },
     },
     portfolio: {
-      title: 'Посмотрите некоторые из наших работ',
+      title: 'Примеры работ из нашего цеха',
       subtitle: 'Реальные заказы нашего цеха — от именных нашивок до коллекционной одежды.',
+      itemCta: 'Хочу похожее',
       items: [
         {
           image: '/images/gallery/01-olympic-patches.jpg',
@@ -533,6 +560,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     reviews: {
       title: 'Что говорят клиенты, которые уже сделали заказ',
       subtitle: 'Реальные сообщения от заказчиков после получения готовых изделий.',
+      googleBadge: '4,4 ★ в Google · 21 отзыв',
       prevAria: 'Предыдущий отзыв',
       nextAria: 'Следующий отзыв',
       items: [
@@ -567,7 +595,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         {
           q: 'Что делать, если нет готового макета?',
-          a: 'Просто пришлите фото, картинку или рисунок на бумаге. Мы сами подготовим макет и бесплатно покажем визуализацию за 15 минут.',
+          a: 'Просто пришлите фото, картинку или рисунок на бумаге. Мы сами подготовим макет и бесплатно покажем визуализацию за 15 минут в рабочее время.',
         },
         {
           q: 'Вышиваете на нашей одежде или можете подобрать свою?',
@@ -581,17 +609,19 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     form: {
       title: 'Расчет стоимости',
-      subtitle: 'Узнайте стоимость вашего заказа в течение 15 минут.',
+      subtitle: 'Узнайте стоимость вашего заказа в течение 15 минут в рабочее время.',
       phoneLabel: 'Номер телефона',
-      phonePlaceholder: '+38 (0__) ___-__-__',
+      phonePlaceholder: '+380 96 123 45 67',
       phoneError: 'Введите корректный номер телефона, например +380965084889.',
+      commentLabel: 'Что вышиваем? (необязательно)',
+      commentPlaceholder: 'Например: 30 шевронов 8×8 см, логотип есть',
       submitBtn: 'Отправить',
       submittingBtn: 'Отправляем...',
       reassuranceNote: 'Перезвоним или напишем в Telegram · Визуализация бесплатная',
-      directMessengerPrompt: 'Или напишите нам напрямую',
+      directMessengerPrompt: 'Есть фото или логотип? Отправьте в Telegram',
       successTitle: 'Спасибо, заявка принята!',
       successText:
-        'Мы свяжемся с вами в течение 15 минут, покажем визуализацию и назовем точную стоимость.',
+        'Свяжемся в течение 15 минут в рабочее время (Пн–Пт 09:30–19:00). Заявки, отправленные позже, обработаем на следующий рабочий день.',
       referenceLabel: 'Номер заявки',
       resetBtn: 'Отправить еще раз',
       errorBanner: 'Не удалось отправить. Позвоните нам или напишите в Telegram.',
@@ -618,9 +648,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
 
   en: {
     meta: {
-      title: 'Embroidery Empire — Custom Machine Embroidery & Patches',
+      title: 'Custom Machine Embroidery in Kyiv — Embroidery Empire',
       description:
-        'Custom machine embroidery on apparel and laser-cut Velcro patches in Ukraine. Free 15-minute visual preview. Wholesale from 10 pcs.',
+        'Custom machine embroidery on apparel and laser-cut Velcro patches in Ukraine. Free 15-min preview during business hours. Wholesale from 10 pcs.',
       ogLocale: 'en_US',
     },
     brandName: 'Embroidery Empire',
@@ -631,20 +661,26 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       themeSystem: 'System',
       themeLight: 'Light',
       themeDark: 'Dark',
+      navPortfolio: 'Work',
+      navReviews: 'Reviews',
+      navFaq: 'FAQ',
+      navContacts: 'Contacts',
+      menuAria: 'Navigation menu',
+      skipToContent: 'Skip to content',
     },
     scene: {
       orbitHint: 'Scroll down',
       credit: 'Photo: Ridni Store',
       beat1: {
-        title: 'Order custom embroidery online across Ukraine',
-        lead: 'Patches and chevrons, clothing embroidery, and custom-sewn garments. We show a free preview of your order and confirm the price in 15 minutes.',
+        title: 'Custom machine embroidery & patches',
+        lead: 'Patches and chevrons, clothing embroidery, and custom-sewn garments delivered across Ukraine. Free preview and exact quote within 15 minutes during business hours.',
         cta: 'Get free preview',
         trustStrip: ['15-min preview', 'Wholesale from 10 pcs', 'Delivery across Ukraine'],
         tagLabel: 'Preview',
         tagValue: 'Free in 15 min',
       },
       beat2: {
-        title: 'Tailored to what you need',
+        title: 'What we embroider',
         lead: 'We embroider on your garments or source blanks from our catalog — hoodies, tees, polos, caps, backpacks, towels, and robes.',
         tagLabel: 'Order size',
         tagValue: 'From 1 piece · wholesale 10+',
@@ -672,7 +708,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         ],
       },
       beat3: {
-        title: 'We bring any idea to life',
+        title: 'How ordering works',
         lead: 'No design file needed — a phone photo, picture, or paper sketch is enough.',
         cta: 'Share your idea',
         tagLabel: 'Guarantee',
@@ -702,8 +738,9 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       },
     },
     portfolio: {
-      title: 'See some of our work',
+      title: 'Examples of our workshop work',
       subtitle: 'Real orders from our workshop — from custom name patches to designer garments.',
+      itemCta: 'Request similar',
       items: [
         {
           image: '/images/gallery/01-olympic-patches.jpg',
@@ -764,6 +801,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     reviews: {
       title: 'What clients say after receiving their orders',
       subtitle: 'Real messages sent by customers right after unboxing their embroidered items.',
+      googleBadge: '4.4 ★ on Google · 21 reviews',
       prevAria: 'Previous review',
       nextAria: 'Next review',
       items: [
@@ -799,7 +837,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         },
         {
           q: 'What if I do not have a ready design file?',
-          a: 'Just send a photo, image, or sketch on paper. We prepare the artwork and send a free preview in 15 minutes.',
+          a: 'Just send a photo, image, or sketch on paper. We prepare the artwork and send a free preview in 15 minutes during business hours.',
         },
         {
           q: 'Do you embroider our clothes or supply blanks?',
@@ -813,17 +851,19 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     },
     form: {
       title: 'Get a cost estimate',
-      subtitle: 'Find out the price of your order within 15 minutes.',
+      subtitle: 'Find out the price of your order within 15 minutes during business hours.',
       phoneLabel: 'Phone number',
-      phonePlaceholder: '+38 (0__) ___-__-__',
+      phonePlaceholder: '+380 96 123 45 67',
       phoneError: 'Enter a valid phone number, e.g. +380965084889.',
+      commentLabel: 'What are we embroidering? (optional)',
+      commentPlaceholder: 'E.g. 30 Velcro patches 8×8 cm, logo ready',
       submitBtn: 'Send',
       submittingBtn: 'Sending...',
       reassuranceNote: 'We call or message on Telegram · Free preview',
-      directMessengerPrompt: 'Or message us directly',
+      directMessengerPrompt: 'Have a photo or logo? Send it on Telegram',
       successTitle: 'Thank you, request received!',
       successText:
-        'We will contact you within 15 minutes, share a free preview, and confirm the exact price.',
+        'We will contact you within 15 minutes during business hours (Mon–Fri 09:30–19:00). Requests sent later are processed the next business day.',
       referenceLabel: 'Request #',
       resetBtn: 'Send another',
       errorBanner: 'Could not send. Please call us or message on Telegram.',

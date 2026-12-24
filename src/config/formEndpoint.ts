@@ -18,6 +18,7 @@ export interface EmbroideryLeadPayload {
   submittedAt: string;
   locale: Locale;
   phone: string;
+  comment?: string;
   service?: string;
   sourceUrl: string;
 }
@@ -41,6 +42,7 @@ export async function submitEmbroideryLead(
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
+      signal: AbortSignal.timeout(10_000),
       body: JSON.stringify({
         referenceId,
         ...payload,

@@ -6,7 +6,7 @@ import {
 } from './config/formEndpoint';
 import { TRANSLATIONS, type TranslationBundle } from './i18n/translations';
 import { initAccessibleFormValidation } from './utils/formAccessibility';
-import { initUaPhoneMask } from './utils/phoneMask';
+import { initPhoneInput, normalizePhone } from './utils/phoneMask';
 import type { ThreeAtelierWorld } from './webgl/ThreeAtelierWorld';
 
 const STORAGE_LANG_KEY = 'imperia_vyshyvky_lang';
@@ -50,8 +50,8 @@ const SOCIAL_STACK_STYLES: Record<
 > = {
   header: {
     group:
-      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(247,244,238,0.22)] bg-[rgba(247,244,238,0.08)] text-[#f7f4ee] divide-x divide-[rgba(247,244,238,0.18)] group-[.is-over-sheet]/header:border-line group-[.is-over-sheet]/header:bg-surface group-[.is-over-sheet]/header:text-ink group-[.is-over-sheet]/header:divide-line',
-    btn: 'inline-flex h-[2.3rem] w-[2.35rem] min-h-[2.3rem] min-w-[2.35rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(247,244,238,0.14)] group-[.is-over-sheet]/header:hover:bg-surface-muted max-[30rem]:h-[2.15rem] max-[30rem]:w-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:min-w-[2.15rem]',
+      'hidden min-[56rem]:inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(247,244,238,0.22)] bg-[rgba(247,244,238,0.08)] text-[#f7f4ee] divide-x divide-[rgba(247,244,238,0.18)] group-[.is-over-sheet]/header:border-line group-[.is-over-sheet]/header:bg-surface group-[.is-over-sheet]/header:text-ink group-[.is-over-sheet]/header:divide-line',
+    btn: 'inline-flex h-[2.3rem] w-[2.35rem] min-h-[2.3rem] min-w-[2.35rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(247,244,238,0.14)] group-[.is-over-sheet]/header:hover:bg-surface-muted',
     iconSize: 15,
   },
   hero: {
@@ -118,43 +118,11 @@ function detectInitialTheme(): ThemePreference {
   return 'system';
 }
 
-function detectSystemLocale(): Locale {
-  const candidates: string[] = [];
-  if (Array.isArray(navigator.languages)) {
-    candidates.push(...navigator.languages);
-  }
-  if (navigator.language) {
-    candidates.push(navigator.language);
-  }
-
-  let resolvedLocale = '';
-  let resolvedTimeZone = '';
-  try {
-    const opts = Intl.DateTimeFormat().resolvedOptions();
-    resolvedLocale = opts.locale ?? '';
-    resolvedTimeZone = opts.timeZone ?? '';
-    if (resolvedLocale) candidates.push(resolvedLocale);
-  } catch {
-    // Ignore Intl errors
-  }
-
-  for (const tag of candidates) {
-    const norm = tag.toLowerCase();
-    const [lang, region] = norm.split(/[-_]/);
-    if (lang === 'uk' || region === 'ua') {
-      return lang === 'ru' ? 'ru' : 'uk';
-    }
-    if (lang === 'ru') return 'ru';
-    if (lang === 'en') return 'en';
-  }
-
-  if (resolvedTimeZone === 'Europe/Kyiv' || resolvedTimeZone === 'Europe/Kiev') {
-    return 'uk';
-  }
-  return candidates.length > 0 ? 'en' : 'uk';
-}
-
 function detectInitialLocale(): Locale {
+  const fromPath = window.location.pathname.match(/\/(ru|en)\/?$/)?.[1];
+  if (fromPath && SUPPORTED_LOCALES.includes(fromPath as Locale)) {
+    return fromPath as Locale;
+  }
   const queryLang = new URLSearchParams(window.location.search).get('lang');
   if (queryLang && SUPPORTED_LOCALES.includes(queryLang as Locale)) {
     return queryLang as Locale;
@@ -167,7 +135,7 @@ function detectInitialLocale(): Locale {
   } catch {
     // Ignore storage restrictions
   }
-  return detectSystemLocale();
+  return 'uk';
 }
 
 function assetUrl(path: string): string {
@@ -243,7 +211,8 @@ class EmbroideryEmpireApp {
 
   public init(): void {
     const stageEl = document.getElementById('three-stage');
-    if (stageEl) {
+    // Only load Three.js WebGL on fine-pointer (mouse) devices; touch devices use the instant CSS backdrop
+    if (stageEl && window.matchMedia('(pointer: fine)').matches) {
       void import('./webgl/ThreeAtelierWorld').then(({ ThreeAtelierWorld: WorldCtor }) => {
         this.world = new WorldCtor(stageEl);
         this.world.setThemeMode(this.resolveIsDarkTheme());
@@ -251,6 +220,7 @@ class EmbroideryEmpireApp {
     }
 
     this.renderSocialStacks();
+    this.bindContactTracking();
     this.bindThemeSwitcher();
     this.bindQuoteDialog();
     this.bindLanguageAndRuler();
@@ -262,15 +232,28 @@ class EmbroideryEmpireApp {
     this.applyLocale(this.locale, false);
   }
 
+  private bindContactTracking(): void {
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element | null)?.closest('a');
+      const href = link?.href ?? '';
+      if (/^(tel:|viber:|https:\/\/(t|wa)\.me)/.test(href)) {
+        const gtagFn = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+        gtagFn?.('event', 'contact_click', { link_url: href });
+      }
+    });
+  }
+
   private renderSocialStacks(): void {
     document.querySelectorAll<HTMLElement>('[data-social-stack]').forEach((slot) => {
       const variant = (slot.dataset.socialStack as SocialStackVariant) || 'surface';
       const cfg = SOCIAL_STACK_STYLES[variant] ?? SOCIAL_STACK_STYLES.surface;
+      const channels = variant === 'dock' ? SOCIAL_CHANNELS.slice(0, 1) : SOCIAL_CHANNELS;
       slot.className = cfg.group;
       slot.setAttribute('role', 'group');
-      slot.setAttribute('aria-label', 'Telegram, WhatsApp, Viber');
-      slot.innerHTML = SOCIAL_CHANNELS.map(
-        (ch) => `
+      slot.setAttribute('aria-label', channels.map((c) => c.name).join(', '));
+      slot.innerHTML = channels
+        .map(
+          (ch) => `
           <a
             href="${ch.href}"
             ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
@@ -282,7 +265,8 @@ class EmbroideryEmpireApp {
               <path d="${ch.svgPath}" />
             </svg>
           </a>`,
-      ).join('');
+        )
+        .join('');
     });
   }
 
@@ -310,7 +294,7 @@ class EmbroideryEmpireApp {
     document.querySelectorAll<HTMLButtonElement>('[data-theme-opt]').forEach((btn) => {
       const active = btn.dataset.themeOpt === nextTheme;
       btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     document.querySelectorAll<SVGElement>('[data-theme-icon]').forEach((icon) => {
@@ -416,10 +400,10 @@ class EmbroideryEmpireApp {
       const LOCALE_CODES: Record<Locale, string> = { uk: 'УКР', ru: 'РУС', en: 'ENG' };
       const langCurrentCode = document.getElementById('lang-current-code');
       if (langCurrentCode) langCurrentCode.textContent = LOCALE_CODES[nextLocale];
-      document.querySelectorAll<HTMLButtonElement>('[data-lang-opt]').forEach((btn) => {
-        const isActive = btn.dataset.langOpt === nextLocale;
-        btn.classList.toggle('is-active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
+      document.querySelectorAll<HTMLElement>('[data-lang-opt]').forEach((el) => {
+        const isActive = el.dataset.langOpt === nextLocale;
+        el.classList.toggle('is-active', isActive);
+        el.setAttribute('aria-current', isActive ? 'page' : 'false');
       });
 
       const brandName = document.getElementById('header-brand-name');
@@ -485,7 +469,7 @@ class EmbroideryEmpireApp {
     document.documentElement.lang = locale;
     document.title = t.meta.title;
 
-    const canonicalUrl = locale === 'uk' ? SITE_URL : `${SITE_URL}?lang=${locale}`;
+    const canonicalUrl = locale === 'uk' ? SITE_URL : `${SITE_URL}${locale}/`;
 
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description);
     document.getElementById('seo-canonical')?.setAttribute('href', canonicalUrl);
@@ -502,35 +486,29 @@ class EmbroideryEmpireApp {
         '@context': 'https://schema.org',
         '@graph': [
           {
-            '@type': 'Organization',
-            '@id': `${SITE_URL}#organization`,
+            '@type': 'LocalBusiness',
+            '@id': `${SITE_URL}#localbusiness`,
             name: t.brandName,
             alternateName: ['Імперія Вишивки', 'Империя Вышивки', 'Embroidery Empire'],
             url: canonicalUrl,
             logo: `${SITE_URL}brand/logo-site.svg`,
-            sameAs: [
-              'https://t.me/+380965084889',
-              'https://wa.me/+380965084889',
-              'viber://chat?number=%2B380965084889',
-            ],
-            contactPoint: {
-              '@type': 'ContactPoint',
-              telephone: '+380965084889',
-              contactType: 'sales',
-              areaServed: 'UA',
-              availableLanguage: ['uk', 'ru', 'en'],
-            },
-          },
-          {
-            '@type': 'LocalBusiness',
-            '@id': `${SITE_URL}#localbusiness`,
-            name: t.brandName,
-            url: canonicalUrl,
-            telephone: '+380965084889',
             image: `${SITE_URL}og-preview.jpg`,
+            telephone: '+380965084889',
             priceRange: '$$',
             areaServed: 'UA',
             hasMap: 'https://maps.app.goo.gl/BtSeLofKqvgFSA7s9?g_st=it',
+            sameAs: ['https://maps.app.goo.gl/BtSeLofKqvgFSA7s9?g_st=it'],
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 50.5435,
+              longitude: 30.2219,
+            },
+            openingHoursSpecification: {
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+              opens: '09:30',
+              closes: '19:00',
+            },
             address: {
               '@type': 'PostalAddress',
               streetAddress: 'вулиця Тарасівська, 32',
@@ -577,6 +555,13 @@ class EmbroideryEmpireApp {
 
     dialog.addEventListener('close', () => {
       dialog.returnValue = '';
+      const successPanel = document.getElementById('form-success-panel');
+      const form = document.getElementById('embroidery-lead-form') as HTMLFormElement | null;
+      if (successPanel && !successPanel.hidden && form) {
+        successPanel.hidden = true;
+        form.reset();
+        form.hidden = false;
+      }
     });
 
     // Safari fallback for closedby="any" light dismiss (requires press + release outside bounds)
@@ -599,8 +584,12 @@ class EmbroideryEmpireApp {
     }
   }
 
-  private openQuoteModal(serviceId?: string): void {
-    if (serviceId) this.selectedServiceId = serviceId;
+  private openQuoteModal(serviceId?: string, serviceLabel?: string): void {
+    this.selectedServiceId = serviceId;
+    const subtitleEl = document.getElementById('quote-dialog-subtitle');
+    if (subtitleEl) {
+      subtitleEl.textContent = serviceLabel || TRANSLATIONS[this.locale].form.subtitle;
+    }
     const dialog = this.quoteDialog;
     if (!dialog) return;
     if (!dialog.open) {
@@ -608,8 +597,8 @@ class EmbroideryEmpireApp {
     }
   }
 
-  private selectServiceAndScrollToForm(serviceId: string): void {
-    this.openQuoteModal(serviceId);
+  private selectServiceAndScrollToForm(serviceId: string, serviceLabel?: string): void {
+    this.openQuoteModal(serviceId, serviceLabel);
   }
 
   private renderHeroTrustStrip(t: TranslationBundle): void {
@@ -644,7 +633,8 @@ class EmbroideryEmpireApp {
     grid.querySelectorAll<HTMLButtonElement>('[data-select-srv]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.dataset.selectSrv;
-        if (id) this.selectServiceAndScrollToForm(id);
+        const label = btn.querySelector('strong')?.textContent?.trim();
+        if (id) this.selectServiceAndScrollToForm(id, label);
       });
     });
   }
@@ -688,13 +678,29 @@ class EmbroideryEmpireApp {
               class="block size-full object-cover object-[center_22%] transition-transform duration-500 ease-expo group-hover/card:scale-[1.03]"
             />
           </div>
-          <figcaption>
-            <h3 class="mb-1 font-display text-[1.32rem] font-semibold">${escapeHtml(item.title)}</h3>
-            <p class="m-0 text-[0.86rem] leading-[1.5] text-ink-muted">${escapeHtml(item.description)}</p>
+          <figcaption class="flex flex-1 flex-col justify-between gap-2">
+            <div>
+              <h3 class="mb-1 font-display text-[1.32rem] font-semibold">${escapeHtml(item.title)}</h3>
+              <p class="m-0 text-[0.86rem] leading-[1.5] text-ink-muted">${escapeHtml(item.description)}</p>
+            </div>
+            <button
+              type="button"
+              class="mt-1 inline-flex w-fit cursor-pointer items-center gap-1 border-0 bg-transparent p-0 text-[0.84rem] font-semibold text-accent underline-offset-4 hover:underline"
+              data-portfolio-quote="${escapeHtml(item.title)}"
+            >
+              ${escapeHtml(t.portfolio.itemCta)} →
+            </button>
           </figcaption>
         </figure>`;
       })
       .join('');
+
+    grid.querySelectorAll<HTMLButtonElement>('[data-portfolio-quote]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const workTitle = btn.dataset.portfolioQuote;
+        this.openQuoteModal(workTitle, workTitle);
+      });
+    });
   }
 
   private renderProofMetrics(t: TranslationBundle): void {
@@ -831,11 +837,13 @@ class EmbroideryEmpireApp {
           (_, idx) => `
           <button
             type="button"
-            class="slider-dot ${idx === this.activeReviewIdx ? 'is-active' : ''} size-[6px] min-h-[6px] min-w-[6px] cursor-pointer appearance-none rounded-full border-0 bg-line-strong p-0 transition-[inline-size,background-color] duration-200 ease-expo [&.is-active]:w-[28px] [&.is-active]:bg-accent"
+            class="slider-dot ${idx === this.activeReviewIdx ? 'is-active' : ''} group/dot inline-flex size-6 min-h-6 min-w-6 cursor-pointer appearance-none items-center justify-center border-0 bg-transparent p-0"
             aria-label="${String(idx + 1).padStart(2, '0')}"
             aria-current="${idx === this.activeReviewIdx ? 'true' : 'false'}"
             data-review-dot="${idx}"
-          ></button>`,
+          >
+            <span class="block h-[6px] w-[6px] rounded-full bg-line-strong transition-[width,background-color] duration-200 ease-expo group-[.is-active]/dot:w-[24px] group-[.is-active]/dot:bg-accent"></span>
+          </button>`,
         )
         .join('');
       dots.querySelectorAll<HTMLButtonElement>('[data-review-dot]').forEach((btn) => {
@@ -929,13 +937,29 @@ class EmbroideryEmpireApp {
       toggleMenu();
     });
 
-    document.querySelectorAll<HTMLButtonElement>('[data-lang-opt]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.dataset.langOpt as Locale | undefined;
+    document.querySelectorAll<HTMLElement>('[data-lang-opt]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        const next = el.dataset.langOpt as Locale | undefined;
         closeMenu();
-        if (next && SUPPORTED_LOCALES.includes(next) && next !== this.locale) {
-          this.applyLocale(next, true);
+        if (next && SUPPORTED_LOCALES.includes(next)) {
+          try {
+            localStorage.setItem(STORAGE_LANG_KEY, next);
+          } catch {
+            // Ignore private storage errors
+          }
+          // In dev or single-file preview where /ru/ or /en/ isn't prerendered, switch in-place
+          if (import.meta.env.DEV) {
+            e.preventDefault();
+            if (next !== this.locale) this.applyLocale(next, true);
+          }
         }
+      });
+    });
+
+    const mobileNav = document.getElementById('mobile-nav-menu') as HTMLDetailsElement | null;
+    mobileNav?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileNav.open = false;
       });
     });
 
@@ -1025,7 +1049,7 @@ class EmbroideryEmpireApp {
 
     const phoneInput = document.getElementById('lead-phone') as HTMLInputElement | null;
     if (phoneInput) {
-      initUaPhoneMask(phoneInput);
+      initPhoneInput(phoneInput, () => TRANSLATIONS[this.locale].form.phoneError);
     }
 
     const submitBtn = document.getElementById('lead-submit-btn') as HTMLButtonElement | null;
@@ -1039,7 +1063,7 @@ class EmbroideryEmpireApp {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
-        form.reportValidity();
+        form.querySelector<HTMLInputElement>(':invalid')?.focus();
         return;
       }
 
@@ -1049,10 +1073,13 @@ class EmbroideryEmpireApp {
       if (submitText) submitText.textContent = t.form.submittingBtn;
 
       const fd = new FormData(form);
+      const cleanPhone = normalizePhone(String(fd.get('tel') ?? '')) ?? '';
+      const commentVal = String(fd.get('comment') ?? '').trim();
       const payload: EmbroideryLeadPayload = {
         submittedAt: new Date().toISOString(),
         locale: this.locale,
-        phone: String(fd.get('tel') ?? '').trim(),
+        phone: cleanPhone,
+        ...(commentVal ? { comment: commentVal } : {}),
         service: this.selectedServiceId,
         sourceUrl: window.location.href,
       };

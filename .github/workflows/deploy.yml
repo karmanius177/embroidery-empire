@@ -31,6 +31,25 @@ jobs:
         env:
           VITE_BASE: /embroidery-empire/
         run: npm run build
+      - name: Prerender language versions (uk, ru, en)
+        env:
+          VITE_BASE: /embroidery-empire/
+        run: |
+          npx vite preview --port 4173 --strictPort &
+          SERVER_PID=$!
+          sleep 3
+          for l in uk ru en; do
+            google-chrome --headless=new --no-sandbox --virtual-time-budget=5000 \
+              --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost" \
+              --dump-dom "http://localhost:4173${VITE_BASE}?lang=$l" \
+              | perl -0pe 's/<canvas.*?<\/canvas>//gs' > "/tmp/$l.html"
+            grep -q 'review-card' "/tmp/$l.html"
+          done
+          kill $SERVER_PID || true
+          mkdir -p dist/ru dist/en
+          cp /tmp/uk.html dist/index.html
+          cp /tmp/ru.html dist/ru/index.html
+          cp /tmp/en.html dist/en/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

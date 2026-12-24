@@ -16,15 +16,12 @@
       })();
     </script>
 
-    <title>Імперія Вишивки — машинна вишивка та шеврони у Києві</title>
+    <title>Машинна вишивка на замовлення у Києві — Імперія Вишивки</title>
     <meta
       name="description"
-      content="Машинна вишивка на одязі, крої та шеврони з лазерною обрізкою. Безкоштовна візуалізація за 15 хв. Опт від 10 шт, доставка по Україні."
+      content="Машинна вишивка на одязі, крої та шеврони з лазерною обрізкою. Безкоштовна візуалізація за 15 хв у робочий час. Опт від 10 шт, доставка по Україні."
     />
-    <meta
-      name="robots"
-      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
-    />
+    <meta name="robots" content="noindex" />
 
     <!-- Canonical & Multilingual Alternate Links -->
     <link
@@ -36,12 +33,12 @@
     <link
       rel="alternate"
       hreflang="ru"
-      href="https://karmanius177.github.io/embroidery-empire/?lang=ru"
+      href="https://karmanius177.github.io/embroidery-empire/ru/"
     />
     <link
       rel="alternate"
       hreflang="en"
-      href="https://karmanius177.github.io/embroidery-empire/?lang=en"
+      href="https://karmanius177.github.io/embroidery-empire/en/"
     />
     <link
       rel="alternate"
@@ -111,42 +108,38 @@
     <!-- Critical LCP Hero Fabric Preload (Modern Web Guidance) -->
     <link rel="preload" as="image" href="/images/hero-fabric-1.jpg" fetchpriority="high" />
 
-    <!-- Non-Render-Blocking Editorial Fonts (Cormorant Garamond + Onest + JetBrains Mono) -->
+    <!-- Non-Render-Blocking Editorial Fonts (Cormorant Garamond + Onest) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&display=swap"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media = 'all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500&family=Onest:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
-
-    <!-- Google Analytics 4 (Async, Non-Render-Blocking — replace G-IMPERIA001 with your GA4 ID) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-IMPERIA001"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-IMPERIA001', { anonymize_ip: true });
-    </script>
 
     <!-- Structured Data for Google & AI Search -->
     <script type="application/ld+json" id="schema-ld-json"></script>
   </head>
   <body>
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-accent-fill focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      data-i18n="header.skipToContent"
+    >
+      Перейти до вмісту
+    </a>
     <!-- FIXED FULL-VIEWPORT INTERACTIVE FABRIC WEBGL STAGE -->
     <div
       id="three-stage"
@@ -183,12 +176,218 @@
         </span>
       </a>
 
+      <nav
+        aria-label="Головна навігація"
+        class="hidden items-center gap-6 text-[0.9rem] font-medium min-[56rem]:flex"
+      >
+        <a
+          href="#portfolio"
+          class="opacity-85 transition-opacity hover:opacity-100"
+          data-i18n="header.navPortfolio"
+        >
+          Роботи
+        </a>
+        <a
+          href="#reviews"
+          class="opacity-85 transition-opacity hover:opacity-100"
+          data-i18n="header.navReviews"
+        >
+          Відгуки
+        </a>
+        <a
+          href="#faq"
+          class="opacity-85 transition-opacity hover:opacity-100"
+          data-i18n="header.navFaq"
+        >
+          Запитання
+        </a>
+        <a
+          href="#contacts"
+          class="opacity-85 transition-opacity hover:opacity-100"
+          data-i18n="header.navContacts"
+        >
+          Контакти
+        </a>
+      </nav>
+
       <div class="flex items-center gap-2 max-[30rem]:gap-[0.35rem]">
+        <div class="relative inline-flex" id="lang-dropdown">
+          <button
+            type="button"
+            id="lang-trigger"
+            class="group/lang inline-flex h-[2.3rem] min-h-[2.3rem] min-w-0 cursor-pointer appearance-none items-center justify-center gap-[0.32rem] rounded-full border border-[rgba(247,244,238,0.22)] bg-[rgba(247,244,238,0.08)] py-0 pr-[0.68rem] pl-[0.82rem] font-sans text-[0.76rem] leading-none font-semibold tracking-[0.03em] text-[#f7f4ee] transition-[border-color,background-color,color] duration-150 hover:bg-[rgba(247,244,238,0.16)] group-[.is-over-sheet]/header:border-line group-[.is-over-sheet]/header:bg-surface group-[.is-over-sheet]/header:text-ink group-[.is-over-sheet]/header:hover:border-line-strong group-[.is-over-sheet]/header:hover:bg-surface-muted max-[30rem]:h-[2.15rem] max-[30rem]:min-h-[2.15rem]"
+            aria-expanded="false"
+            aria-controls="lang-menu"
+            aria-label="Вибір мови сайту"
+            data-i18n-aria="header.langAria"
+          >
+            <span id="lang-current-code">УКР</span>
+            <svg
+              class="shrink-0 opacity-75 transition-transform duration-180 group-aria-expanded/lang:rotate-180"
+              viewBox="0 0 16 16"
+              width="12"
+              height="12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 6l4 4 4-4" />
+            </svg>
+          </button>
+          <div
+            id="lang-menu"
+            class="absolute top-[calc(100%+0.5rem)] right-0 z-[60] grid min-w-[8.6rem] gap-[0.12rem] rounded-[14px] border border-line bg-surface p-[0.28rem] text-ink shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&[hidden]]:hidden"
+            hidden
+          >
+            <a
+              href="%BASE_URL%"
+              class="group/opt is-active flex min-h-[2.15rem] w-full min-w-0 items-center justify-between gap-3 rounded-[10px] px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
+              data-lang-opt="uk"
+              hreflang="uk"
+              lang="uk"
+              aria-current="page"
+            >
+              <span
+                class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
+              >
+                Українська
+              </span>
+              <svg
+                class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 8.5l3 3 6-6.5" />
+              </svg>
+            </a>
+            <a
+              href="%BASE_URL%ru/"
+              class="group/opt flex min-h-[2.15rem] w-full min-w-0 items-center justify-between gap-3 rounded-[10px] px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
+              data-lang-opt="ru"
+              hreflang="ru"
+              lang="ru"
+              aria-current="false"
+            >
+              <span
+                class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
+              >
+                Русский
+              </span>
+              <svg
+                class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 8.5l3 3 6-6.5" />
+              </svg>
+            </a>
+            <a
+              href="%BASE_URL%en/"
+              class="group/opt flex min-h-[2.15rem] w-full min-w-0 items-center justify-between gap-3 rounded-[10px] px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
+              data-lang-opt="en"
+              hreflang="en"
+              lang="en"
+              aria-current="false"
+            >
+              <span
+                class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
+              >
+                English
+              </span>
+              <svg
+                class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
+                viewBox="0 0 16 16"
+                width="13"
+                height="13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M3.5 8.5l3 3 6-6.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
         <div data-social-stack="header"></div>
+
+        <details id="mobile-nav-menu" class="relative min-[56rem]:hidden">
+          <summary
+            class="inline-flex size-[2.3rem] min-h-[2.3rem] min-w-[2.3rem] cursor-pointer list-none items-center justify-center rounded-full border border-[rgba(247,244,238,0.22)] bg-[rgba(247,244,238,0.08)] text-[#f7f4ee] group-[.is-over-sheet]/header:border-line group-[.is-over-sheet]/header:bg-surface group-[.is-over-sheet]/header:text-ink max-[30rem]:size-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:min-w-[2.15rem]"
+            aria-label="Меню навігації"
+            data-i18n-aria="header.menuAria"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="17"
+              height="17"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </summary>
+          <nav
+            aria-label="Головна навігація"
+            class="absolute top-[calc(100%+0.5rem)] right-0 z-[60] grid min-w-[11rem] gap-1 rounded-[14px] border border-line bg-surface p-2 text-[0.9rem] font-medium text-ink shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--ink)_18%,transparent)]"
+          >
+            <a
+              href="#portfolio"
+              class="rounded-[10px] px-3 py-2 hover:bg-surface-muted"
+              data-i18n="header.navPortfolio"
+            >
+              Роботи
+            </a>
+            <a
+              href="#reviews"
+              class="rounded-[10px] px-3 py-2 hover:bg-surface-muted"
+              data-i18n="header.navReviews"
+            >
+              Відгуки
+            </a>
+            <a
+              href="#faq"
+              class="rounded-[10px] px-3 py-2 hover:bg-surface-muted"
+              data-i18n="header.navFaq"
+            >
+              Запитання
+            </a>
+            <a
+              href="#contacts"
+              class="rounded-[10px] px-3 py-2 hover:bg-surface-muted"
+              data-i18n="header.navContacts"
+            >
+              Контакти
+            </a>
+          </nav>
+        </details>
 
         <button
           type="button"
-          class="hidden cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.3rem] py-[0.62rem] text-[0.9rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] md:inline-flex"
+          class="hidden cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.3rem] py-[0.62rem] text-[0.9rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] md:inline-flex"
           data-open-quote-modal
           data-i18n="header.cta"
         >
@@ -197,7 +396,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <!-- ==================================================================
            PART 1: CONTINUOUS 3D THREE.JS SCROLL JOURNEY (3 Spatial Beats)
            ================================================================== -->
@@ -215,7 +414,7 @@
               class="mb-[clamp(1.35rem,2.8vh,2.1rem)] max-w-[25ch] text-[clamp(2.15rem,1.25rem+3.1vw,4.1rem)] leading-[0.98] font-medium tracking-[-0.025em] text-[#f7f4ee]"
               data-i18n="scene.beat1.title"
             >
-              Замовити вишивку онлайн з доставкою по Україні
+              Машинна вишивка та шеврони на замовлення
             </h1>
             <div
               class="flex flex-col gap-[1.35rem] border-t border-line pt-[clamp(1.15rem,2.5vh,1.65rem)] min-[56rem]:flex-row min-[56rem]:items-end min-[56rem]:justify-between min-[56rem]:gap-8"
@@ -225,18 +424,18 @@
                   class="m-0 max-w-[46ch] text-[clamp(0.94rem,0.9rem+0.2vw,1.05rem)] text-ink-muted"
                   data-i18n="scene.beat1.lead"
                 >
-                  Нашивки та шеврони, вишивка на одязі й пошиття з вишивкою. Безкоштовно покажемо,
-                  яким буде замовлення, і назвемо ціну вже за 15 хвилин.
+                  Нашивки та шеврони, вишивка на одязі й пошиття з вишивкою з доставкою по Україні.
+                  Безкоштовно покажемо візуалізацію та назвемо ціну за 15 хвилин у робочий час.
                 </p>
                 <ul
-                  class="mt-[0.95rem] mb-0 flex list-none flex-wrap gap-x-[1.35rem] gap-y-[0.45rem] p-0 text-[0.8rem] text-ink-muted"
+                  class="mt-[0.95rem] mb-0 flex list-none flex-wrap gap-x-[1.35rem] gap-y-[0.45rem] p-0 text-[0.875rem] text-ink-muted"
                   id="hero-trust-strip"
                 ></ul>
               </div>
               <div class="flex shrink-0 flex-nowrap items-center gap-[0.65rem]">
                 <button
                   type="button"
-                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.05rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem] max-[44rem]:whitespace-nowrap"
+                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.05rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem] max-[44rem]:whitespace-nowrap"
                   data-open-quote-modal
                   data-i18n="scene.beat1.cta"
                 >
@@ -350,7 +549,7 @@
             <div class="flex flex-nowrap items-center gap-[0.65rem]">
               <button
                 type="button"
-                class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.05rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem] max-[44rem]:whitespace-nowrap"
+                class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.05rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem] max-[44rem]:whitespace-nowrap"
                 data-open-quote-modal
                 data-i18n="scene.beat3.cta"
               >
@@ -428,7 +627,7 @@
               <div class="flex flex-nowrap items-center gap-[0.65rem]">
                 <button
                   type="button"
-                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.1rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem]"
+                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98] max-[44rem]:px-[1.1rem] max-[44rem]:py-[0.72rem] max-[44rem]:text-[0.86rem]"
                   data-open-quote-modal
                   data-i18n="proof.ctaPrimary"
                 >
@@ -459,6 +658,15 @@
                 >
                   Реальні повідомлення від замовників після отримання готових виробів.
                 </p>
+                <a
+                  href="https://maps.app.goo.gl/BtSeLofKqvgFSA7s9?g_st=it"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="mt-2 inline-flex items-center gap-1.5 text-[0.88rem] font-semibold text-accent underline-offset-4 hover:underline"
+                  data-i18n="reviews.googleBadge"
+                >
+                  4,4 ★ у Google · 21 відгук
+                </a>
               </div>
               <div class="inline-flex items-center gap-[0.55rem]">
                 <span
@@ -647,7 +855,7 @@
               <div class="flex flex-nowrap items-center gap-[0.6rem]">
                 <button
                   type="button"
-                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.3rem] py-[0.62rem] text-[0.9rem] font-medium whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
+                  class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.3rem] py-[0.62rem] text-[0.9rem] font-medium whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
                   data-open-quote-modal
                   data-i18n="form.openModalBtn"
                 >
@@ -699,313 +907,176 @@
             </div>
           </div>
         </section>
-
-        <footer class="pt-[1.85rem] pb-[calc(7.25rem+env(safe-area-inset-bottom,0px))] md:pb-9">
-          <div
-            class="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-x-6 gap-y-4 px-[clamp(1.15rem,4.5vw,3.5rem)] text-[0.84rem] text-ink-muted"
-          >
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-[0.65rem]">
-              <span data-i18n="footer.rights">© 2026 Імперія Вишивки</span>
-              <span data-i18n="footer.city">Київ · Буча · Доставка по Україні</span>
-              <a
-                href="tel:+380965084889"
-                class="font-mono text-[0.8rem] text-ink hover:text-accent hover:underline"
-              >
-                +38 (096) 508-48-89
-              </a>
-            </div>
-
-            <div class="inline-flex items-center gap-2">
-              <div class="relative inline-flex" id="theme-dropdown">
-                <button
-                  type="button"
-                  id="theme-trigger"
-                  class="inline-flex size-[2.3rem] min-h-[2.3rem] min-w-[2.3rem] cursor-pointer appearance-none items-center justify-center rounded-full border border-line bg-surface p-0 text-ink transition-[border-color,background-color,color] duration-150 hover:border-line-strong hover:bg-surface-muted aria-expanded:border-line-strong aria-expanded:bg-surface-muted max-[30rem]:size-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:min-w-[2.15rem]"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  aria-controls="theme-menu"
-                  aria-label="Тема оформлення"
-                  title="Системна"
-                  data-i18n-aria="header.themeAria"
-                >
-                  <svg
-                    class="[&[hidden]]:hidden"
-                    data-theme-icon="system"
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect x="3" y="4" width="18" height="12" rx="2" />
-                    <path d="M8 20h8M12 16v4" />
-                  </svg>
-                  <svg
-                    class="[&[hidden]]:hidden"
-                    data-theme-icon="light"
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    hidden
-                  >
-                    <circle cx="12" cy="12" r="4" />
-                    <path
-                      d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-                    />
-                  </svg>
-                  <svg
-                    class="[&[hidden]]:hidden"
-                    data-theme-icon="dark"
-                    viewBox="0 0 24 24"
-                    width="15"
-                    height="15"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.8"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    hidden
-                  >
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                  </svg>
-                </button>
-                <div
-                  id="theme-menu"
-                  class="absolute bottom-[calc(100%+0.5rem)] left-1/2 z-[60] grid -translate-x-1/2 gap-[0.12rem] rounded-full border border-line bg-surface p-1 shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&[hidden]]:hidden"
-                  role="listbox"
-                  aria-label="Тема оформлення"
-                  data-i18n-aria="header.themeAria"
-                  hidden
-                >
-                  <button
-                    type="button"
-                    class="is-active inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
-                    role="option"
-                    data-theme-opt="system"
-                    aria-label="Системна"
-                    title="Системна"
-                    data-i18n-aria="header.themeSystem"
-                    aria-selected="true"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <rect x="3" y="4" width="18" height="12" rx="2" />
-                      <path d="M8 20h8M12 16v4" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
-                    role="option"
-                    data-theme-opt="light"
-                    aria-label="Світла"
-                    title="Світла"
-                    data-i18n-aria="header.themeLight"
-                    aria-selected="false"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <circle cx="12" cy="12" r="4" />
-                      <path
-                        d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
-                      />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
-                    role="option"
-                    data-theme-opt="dark"
-                    aria-label="Темна"
-                    title="Темна"
-                    data-i18n-aria="header.themeDark"
-                    aria-selected="false"
-                  >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="15"
-                      height="15"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <div class="relative inline-flex" id="lang-dropdown">
-                <button
-                  type="button"
-                  id="lang-trigger"
-                  class="group/lang inline-flex h-[2.3rem] min-h-[2.3rem] min-w-0 cursor-pointer appearance-none items-center justify-center gap-[0.32rem] rounded-full border border-line bg-surface py-0 pr-[0.68rem] pl-[0.82rem] font-sans text-[0.76rem] leading-none font-semibold tracking-[0.03em] text-ink transition-[border-color,background-color,color] duration-150 hover:border-line-strong hover:bg-surface-muted aria-expanded:border-line-strong aria-expanded:bg-surface-muted max-[30rem]:h-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:pr-[0.58rem] max-[30rem]:pl-[0.7rem] max-[30rem]:text-[0.72rem]"
-                  aria-haspopup="listbox"
-                  aria-expanded="false"
-                  aria-controls="lang-menu"
-                  aria-label="Вибір мови сайту"
-                  data-i18n-aria="header.langAria"
-                >
-                  <span id="lang-current-code">УКР</span>
-                  <svg
-                    class="shrink-0 text-ink-muted transition-transform duration-180 group-aria-expanded/lang:rotate-180"
-                    viewBox="0 0 16 16"
-                    width="12"
-                    height="12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 6l4 4 4-4" />
-                  </svg>
-                </button>
-                <div
-                  id="lang-menu"
-                  class="absolute bottom-[calc(100%+0.5rem)] left-0 z-[60] grid min-w-[8.6rem] gap-[0.12rem] rounded-[14px] border border-line bg-surface p-[0.28rem] shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--ink)_14%,transparent)] md:right-0 md:left-auto [&[hidden]]:hidden"
-                  role="listbox"
-                  aria-label="Вибір мови сайту"
-                  data-i18n-aria="header.langAria"
-                  hidden
-                >
-                  <button
-                    type="button"
-                    class="group/opt is-active flex min-h-[2.15rem] w-full min-w-0 cursor-pointer appearance-none items-center justify-between gap-3 rounded-[10px] border-0 bg-transparent px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
-                    role="option"
-                    data-lang-opt="uk"
-                    lang="uk"
-                    aria-selected="true"
-                  >
-                    <span
-                      class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
-                    >
-                      Українська
-                    </span>
-                    <svg
-                      class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
-                      viewBox="0 0 16 16"
-                      width="13"
-                      height="13"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3.5 8.5l3 3 6-6.5" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="group/opt flex min-h-[2.15rem] w-full min-w-0 cursor-pointer appearance-none items-center justify-between gap-3 rounded-[10px] border-0 bg-transparent px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
-                    role="option"
-                    data-lang-opt="ru"
-                    lang="ru"
-                    aria-selected="false"
-                  >
-                    <span
-                      class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
-                    >
-                      Русский
-                    </span>
-                    <svg
-                      class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
-                      viewBox="0 0 16 16"
-                      width="13"
-                      height="13"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3.5 8.5l3 3 6-6.5" />
-                    </svg>
-                  </button>
-                  <button
-                    type="button"
-                    class="group/opt flex min-h-[2.15rem] w-full min-w-0 cursor-pointer appearance-none items-center justify-between gap-3 rounded-[10px] border-0 bg-transparent px-[0.65rem] py-[0.42rem] text-start text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-surface-muted [&.is-active]:text-ink"
-                    role="option"
-                    data-lang-opt="en"
-                    lang="en"
-                    aria-selected="false"
-                  >
-                    <span
-                      class="text-[0.82rem] font-medium whitespace-nowrap group-[.is-active]/opt:font-semibold"
-                    >
-                      English
-                    </span>
-                    <svg
-                      class="shrink-0 scale-80 text-accent opacity-0 transition-[opacity,transform] duration-150 group-[.is-active]/opt:scale-100 group-[.is-active]/opt:opacity-100"
-                      viewBox="0 0 16 16"
-                      width="13"
-                      height="13"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M3.5 8.5l3 3 6-6.5" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <nav class="sr-only" aria-label="Навігація по розділах та технічні ресурси">
-            <a href="#experience">Головна — Імперія Вишивки</a>
-            <a href="#portfolio">Приклади робіт із вишивки</a>
-            <a href="#proof">Переваги нашого цеху</a>
-            <a href="#reviews">Відгуки клієнтів</a>
-            <a href="#clients">Наші клієнти</a>
-            <a href="#faq">Часті запитання</a>
-            <a href="#contacts">Контакти в Києві та Бучі</a>
-            <a href="./llms.txt">LLMs Summary</a>
-            <a href="./llms-full.txt">LLMs Full Reference</a>
-            <a href="./robots.txt">Robots Policy</a>
-            <a href="./sitemap.xml">XML Sitemap</a>
-          </nav>
-        </footer>
       </div>
     </main>
+
+    <footer
+      class="relative z-10 bg-canvas pt-[1.85rem] pb-[calc(7.25rem+env(safe-area-inset-bottom,0px))] text-ink md:pb-9"
+    >
+      <div
+        class="mx-auto flex max-w-[78rem] flex-wrap items-center justify-between gap-x-6 gap-y-4 px-[clamp(1.15rem,4.5vw,3.5rem)] text-[0.84rem] text-ink-muted"
+      >
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-[0.65rem]">
+          <span data-i18n="footer.rights">© 2026 Імперія Вишивки</span>
+          <span data-i18n="footer.city">Київ · Буча · Доставка по Україні</span>
+          <a
+            href="tel:+380965084889"
+            class="font-sans text-[0.84rem] text-ink tabular-nums hover:text-accent hover:underline"
+          >
+            +38 (096) 508-48-89
+          </a>
+        </div>
+
+        <div class="inline-flex items-center gap-2">
+          <div class="relative inline-flex" id="theme-dropdown">
+            <button
+              type="button"
+              id="theme-trigger"
+              class="inline-flex size-[2.3rem] min-h-[2.3rem] min-w-[2.3rem] cursor-pointer appearance-none items-center justify-center rounded-full border border-line bg-surface p-0 text-ink transition-[border-color,background-color,color] duration-150 hover:border-line-strong hover:bg-surface-muted aria-expanded:border-line-strong aria-expanded:bg-surface-muted max-[30rem]:size-[2.15rem] max-[30rem]:min-h-[2.15rem] max-[30rem]:min-w-[2.15rem]"
+              aria-expanded="false"
+              aria-controls="theme-menu"
+              aria-label="Тема оформлення"
+              title="Системна"
+              data-i18n-aria="header.themeAria"
+            >
+              <svg
+                class="[&[hidden]]:hidden"
+                data-theme-icon="system"
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path d="M8 20h8M12 16v4" />
+              </svg>
+              <svg
+                class="[&[hidden]]:hidden"
+                data-theme-icon="light"
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <circle cx="12" cy="12" r="4" />
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                />
+              </svg>
+              <svg
+                class="[&[hidden]]:hidden"
+                data-theme-icon="dark"
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                hidden
+              >
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </button>
+            <div
+              id="theme-menu"
+              class="absolute bottom-[calc(100%+0.5rem)] left-1/2 z-[60] grid -translate-x-1/2 gap-[0.12rem] rounded-full border border-line bg-surface p-1 shadow-[0_12px_28px_-8px_color-mix(in_srgb,var(--ink)_14%,transparent)] [&[hidden]]:hidden"
+              role="group"
+              aria-label="Тема оформлення"
+              data-i18n-aria="header.themeAria"
+              hidden
+            >
+              <button
+                type="button"
+                class="is-active inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
+                data-theme-opt="system"
+                aria-label="Системна"
+                title="Системна"
+                data-i18n-aria="header.themeSystem"
+                aria-pressed="true"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="12" rx="2" />
+                  <path d="M8 20h8M12 16v4" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
+                data-theme-opt="light"
+                aria-label="Світла"
+                title="Світла"
+                data-i18n-aria="header.themeLight"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path
+                    d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="inline-flex size-8 min-h-8 min-w-8 cursor-pointer appearance-none items-center justify-center rounded-full border-0 bg-transparent text-ink-muted transition-[background-color,color] duration-150 hover:bg-surface-muted hover:text-ink [&.is-active]:bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] [&.is-active]:text-accent"
+                data-theme-opt="dark"
+                aria-label="Темна"
+                title="Темна"
+                data-i18n-aria="header.themeDark"
+                aria-pressed="false"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <!-- Native Top-Layer Quote Popup Dialog (Modern Web Guidance) -->
     <dialog
@@ -1032,11 +1103,20 @@
           ×
         </button>
       </div>
-      <p class="mt-0 mb-[1.45rem] text-[0.94rem] text-ink-muted" data-i18n="form.subtitle">
-        Дізнайтесь вартість вашого замовлення протягом 15 хвилин.
+      <p
+        id="quote-dialog-subtitle"
+        class="mt-0 mb-[1.45rem] text-[0.94rem] text-ink-muted"
+        data-i18n="form.subtitle"
+      >
+        Дізнайтесь вартість вашого замовлення протягом 15 хвилин у робочий час.
       </p>
 
-      <form id="embroidery-lead-form" class="flex flex-col gap-[0.95rem]" autocomplete="on">
+      <form
+        id="embroidery-lead-form"
+        class="flex flex-col gap-[0.95rem]"
+        autocomplete="on"
+        novalidate
+      >
         <div class="field flex min-w-0 flex-col">
           <label
             for="lead-phone"
@@ -1055,16 +1135,14 @@
               autofocus
               inputmode="tel"
               autocomplete="tel"
-              maxlength="19"
-              pattern="\+38 \(\d{3}\) \d{3}-\d{2}-\d{2}"
               data-error="lead-phone-error"
-              placeholder="+38 (0__) ___-__-__"
+              placeholder="+380 96 123 45 67"
               data-i18n-placeholder="form.phonePlaceholder"
             />
             <button
               type="submit"
               id="lead-submit-btn"
-              class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
+              class="inline-flex cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-[1.65rem] py-[0.85rem] text-[0.95rem] font-medium text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
             >
               <span id="lead-submit-text" data-i18n="form.submitBtn">Надіслати</span>
             </button>
@@ -1073,11 +1151,30 @@
             id="lead-phone-error"
             class="error-msg mt-[0.45rem] hidden text-[0.8rem] text-status-err"
           >
-            <span role="img" aria-label="Error">!</span>
+            <span aria-hidden="true">!</span>
             <span data-i18n="form.phoneError">
               Введіть коректний номер телефону, наприклад +380965084889.
             </span>
           </div>
+        </div>
+
+        <div class="field flex min-w-0 flex-col">
+          <label
+            for="lead-comment"
+            class="mb-[0.45rem] text-[0.86rem] font-semibold"
+            data-i18n="form.commentLabel"
+          >
+            Що вишиваємо? (необов’язково)
+          </label>
+          <textarea
+            id="lead-comment"
+            name="comment"
+            rows="2"
+            maxlength="500"
+            class="min-w-0 rounded-[12px] border border-line-strong bg-surface px-4 py-2.5 text-[0.94rem] text-ink"
+            placeholder="Наприклад: 30 шевронів 8×8 см, логотип є"
+            data-i18n-placeholder="form.commentPlaceholder"
+          ></textarea>
         </div>
 
         <div
@@ -1137,7 +1234,7 @@
     >
       <button
         type="button"
-        class="inline-flex min-h-[3.15rem] flex-1 cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent px-4 py-3 text-[0.96rem] font-semibold whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
+        class="inline-flex min-h-[3.15rem] flex-1 cursor-pointer items-center justify-center rounded-full border border-transparent bg-accent-fill px-4 py-3 text-[0.96rem] font-semibold whitespace-nowrap text-white transition-[transform,background-color,border-color,color] duration-150 hover:bg-accent-hover active:scale-[0.98]"
         data-open-quote-modal
         data-i18n="mobileBar.quoteBtn"
       >
