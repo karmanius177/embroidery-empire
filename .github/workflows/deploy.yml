@@ -74,7 +74,6 @@ jobs:
 
   # 2. Production on Cloudflare Pages (www.imperia-vyshyvky.com.ua, index/follow)
   deploy-production:
-    if: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
