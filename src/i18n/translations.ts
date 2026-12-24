@@ -182,7 +182,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       orbitHint: 'Гортайте вниз',
       credit: 'Фото: Ridni Store',
       beat1: {
-        title: 'Машинна вишивка та шеврони на замовлення',
+        title: 'Замовити вишивку онлайн',
         lead: 'Нашивки та шеврони, вишивка на одязі й пошиття з вишивкою з доставкою по Україні. Безкоштовно покажемо візуалізацію та назвемо ціну за 15 хвилин у робочий час.',
         cta: 'Замовити візуалізацію',
         trustStrip: ['Візуалізація за 15 хв', 'Опт від 10 шт', 'Доставка по Україні'],
@@ -429,7 +429,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       orbitHint: 'Листайте вниз',
       credit: 'Фото: Ridni Store',
       beat1: {
-        title: 'Машинная вышивка и шевроны на заказ',
+        title: 'Заказать вышивку онлайн',
         lead: 'Нашивки и шевроны, вышивка на одежде и пошив с вышивкой с доставкой по Украине. Бесплатно покажем визуализацию и назовем цену за 15 минут в рабочее время.',
         cta: 'Заказать визуализацию',
         trustStrip: ['Визуализация за 15 мин', 'Опт от 10 шт', 'Доставка по Украине'],
@@ -672,7 +672,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       orbitHint: 'Scroll down',
       credit: 'Photo: Ridni Store',
       beat1: {
-        title: 'Custom machine embroidery & patches',
+        title: 'Order custom embroidery online',
         lead: 'Patches and chevrons, clothing embroidery, and custom-sewn garments delivered across Ukraine. Free preview and exact quote within 15 minutes during business hours.',
         cta: 'Get free preview',
         trustStrip: ['15-min preview', 'Wholesale from 10 pcs', 'Delivery across Ukraine'],
