@@ -126,6 +126,11 @@ export interface TranslationBundle {
     phoneError: string;
     commentLabel: string;
     commentPlaceholder: string;
+    fileLabel: string;
+    fileDropPrompt: string;
+    fileDropHint: string;
+    fileTooLarge: string;
+    fileRemoveAria: string;
     submitBtn: string;
     submittingBtn: string;
     reassuranceNote: string;
@@ -372,6 +377,11 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       phoneError: 'Введіть коректний номер телефону, наприклад +380965084889.',
       commentLabel: 'Що вишиваємо? (необов’язково)',
       commentPlaceholder: 'Наприклад: 30 шевронів 8×8 см, логотип є',
+      fileLabel: 'Макет або фото (необов’язково)',
+      fileDropPrompt: 'Перетягніть файл сюди або натисніть, щоб обрати',
+      fileDropHint: 'PNG, JPG, PDF, SVG, AI, CDR, DST · до 15 МБ',
+      fileTooLarge: 'Файл завеликий — максимум 15 МБ.',
+      fileRemoveAria: 'Видалити файл',
       submitBtn: 'Надіслати',
       submittingBtn: 'Надсилаємо...',
       reassuranceNote: 'Зателефонуємо або напишемо в Telegram · Візуалізація безкоштовна',
@@ -615,6 +625,11 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       phoneError: 'Введите корректный номер телефона, например +380965084889.',
       commentLabel: 'Что вышиваем? (необязательно)',
       commentPlaceholder: 'Например: 30 шевронов 8×8 см, логотип есть',
+      fileLabel: 'Макет или фото (необязательно)',
+      fileDropPrompt: 'Перетащите файл сюда или нажмите, чтобы выбрать',
+      fileDropHint: 'PNG, JPG, PDF, SVG, AI, CDR, DST · до 15 МБ',
+      fileTooLarge: 'Файл слишком большой — максимум 15 МБ.',
+      fileRemoveAria: 'Удалить файл',
       submitBtn: 'Отправить',
       submittingBtn: 'Отправляем...',
       reassuranceNote: 'Перезвоним или напишем в Telegram · Визуализация бесплатная',
@@ -857,6 +872,11 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
       phoneError: 'Enter a valid phone number, e.g. +380965084889.',
       commentLabel: 'What are we embroidering? (optional)',
       commentPlaceholder: 'E.g. 30 Velcro patches 8×8 cm, logo ready',
+      fileLabel: 'Artwork or photo (optional)',
+      fileDropPrompt: 'Drop a file here or click to browse',
+      fileDropHint: 'PNG, JPG, PDF, SVG, AI, CDR, DST · up to 15 MB',
+      fileTooLarge: 'File is too large — maximum 15 MB.',
+      fileRemoveAria: 'Remove file',
       submitBtn: 'Send',
       submittingBtn: 'Sending...',
       reassuranceNote: 'We call or message on Telegram · Free preview',

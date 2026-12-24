@@ -1177,6 +1177,80 @@
           ></textarea>
         </div>
 
+        <div class="field flex min-w-0 flex-col">
+          <span class="mb-[0.45rem] text-[0.86rem] font-semibold" data-i18n="form.fileLabel">
+            Макет або фото (необов’язково)
+          </span>
+          <label
+            for="lead-file"
+            id="lead-dropzone"
+            class="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-[12px] border border-dashed border-line-strong bg-surface px-4 py-3.5 text-center transition-[border-color,background-color] duration-150 hover:border-accent hover:bg-surface-muted focus-within:border-accent [&.is-dragover]:border-accent [&.is-dragover]:bg-[color-mix(in_srgb,var(--accent)_8%,var(--surface-card))]"
+          >
+            <input
+              type="file"
+              id="lead-file"
+              name="file"
+              class="sr-only"
+              accept="image/*,.pdf,.svg,.ai,.eps,.cdr,.dst,.emb,.pes,.zip"
+            />
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="mb-0.5 text-ink-muted"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            <span class="text-[0.86rem] font-medium text-ink" data-i18n="form.fileDropPrompt">
+              Перетягніть файл сюди або натисніть, щоб обрати
+            </span>
+            <span class="text-[0.75rem] text-ink-muted" data-i18n="form.fileDropHint">
+              PNG, JPG, PDF, SVG, AI, CDR, DST · до 15 МБ
+            </span>
+          </label>
+          <div
+            id="lead-file-preview"
+            class="mt-2 flex items-center justify-between gap-3 rounded-[10px] border border-line bg-surface px-3 py-2 [&[hidden]]:hidden"
+            hidden
+          >
+            <div class="flex min-w-0 items-center gap-2.5">
+              <img
+                id="lead-file-thumb"
+                src=""
+                alt=""
+                class="size-9 shrink-0 rounded-[6px] border border-line object-cover [&[hidden]]:hidden"
+                hidden
+              />
+              <div class="min-w-0">
+                <p id="lead-file-name" class="m-0 truncate text-[0.84rem] font-medium text-ink"></p>
+                <p id="lead-file-size" class="m-0 text-[0.74rem] text-ink-muted tabular-nums"></p>
+              </div>
+            </div>
+            <button
+              type="button"
+              id="lead-file-clear"
+              class="inline-flex size-7 min-h-7 min-w-7 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line-strong bg-transparent text-[1.05rem] leading-none text-ink-muted transition-colors hover:border-ink hover:text-ink"
+              aria-label="Видалити файл"
+              data-i18n-aria="form.fileRemoveAria"
+            >
+              ×
+            </button>
+          </div>
+          <p
+            id="lead-file-error"
+            class="mt-1.5 mb-0 text-[0.8rem] text-status-err [&[hidden]]:hidden"
+            hidden
+          ></p>
+        </div>
+
         <div
           id="form-error-banner"
           class="rounded-[6px] border border-status-err bg-status-err-bg px-4 py-3 text-[0.88rem] text-status-err [&[hidden]]:hidden"

@@ -202,6 +202,8 @@ class EmbroideryEmpireApp {
   private activeReviewIdx = 0;
   private programmaticReviewScrollUntil = 0;
   private selectedServiceId: string | undefined;
+  private selectedFile: File | null = null;
+  private selectedFileThumbUrl: string | null = null;
 
   public init(): void {
     const stageEl = document.getElementById('three-stage');
@@ -601,6 +603,7 @@ class EmbroideryEmpireApp {
       if (successPanel && !successPanel.hidden && form) {
         successPanel.hidden = true;
         form.reset();
+        this.clearSelectedFile();
         form.hidden = false;
       }
     });
@@ -1083,6 +1086,74 @@ class EmbroideryEmpireApp {
     runScrollUpdate();
   }
 
+  private clearSelectedFile(): void {
+    this.selectedFile = null;
+    if (this.selectedFileThumbUrl) {
+      URL.revokeObjectURL(this.selectedFileThumbUrl);
+      this.selectedFileThumbUrl = null;
+    }
+    const fileInput = document.getElementById('lead-file') as HTMLInputElement | null;
+    const preview = document.getElementById('lead-file-preview');
+    const thumb = document.getElementById('lead-file-thumb') as HTMLImageElement | null;
+    const fileError = document.getElementById('lead-file-error');
+    if (fileInput) fileInput.value = '';
+    if (preview) preview.hidden = true;
+    if (thumb) {
+      thumb.hidden = true;
+      thumb.removeAttribute('src');
+    }
+    if (fileError) fileError.hidden = true;
+  }
+
+  private setSelectedFile(file: File | null): void {
+    const MAX_BYTES = 15 * 1024 * 1024;
+    const fileError = document.getElementById('lead-file-error');
+    if (!file) {
+      this.clearSelectedFile();
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      this.clearSelectedFile();
+      if (fileError) {
+        fileError.textContent = TRANSLATIONS[this.locale].form.fileTooLarge;
+        fileError.hidden = false;
+      }
+      return;
+    }
+
+    if (this.selectedFileThumbUrl) {
+      URL.revokeObjectURL(this.selectedFileThumbUrl);
+      this.selectedFileThumbUrl = null;
+    }
+
+    this.selectedFile = file;
+    if (fileError) fileError.hidden = true;
+
+    const preview = document.getElementById('lead-file-preview');
+    const nameEl = document.getElementById('lead-file-name');
+    const sizeEl = document.getElementById('lead-file-size');
+    const thumb = document.getElementById('lead-file-thumb') as HTMLImageElement | null;
+
+    if (nameEl) nameEl.textContent = file.name;
+    if (sizeEl) {
+      const kb = file.size / 1024;
+      sizeEl.textContent =
+        kb >= 1024 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(kb))} KB`;
+    }
+    if (thumb) {
+      if (file.type.startsWith('image/')) {
+        this.selectedFileThumbUrl = URL.createObjectURL(file);
+        thumb.src = this.selectedFileThumbUrl;
+        thumb.alt = file.name;
+        thumb.hidden = false;
+      } else {
+        thumb.hidden = true;
+        thumb.removeAttribute('src');
+      }
+    }
+    if (preview) preview.hidden = false;
+  }
+
   private bindForm(): void {
     const form = document.getElementById('embroidery-lead-form') as HTMLFormElement | null;
     if (!form) return;
@@ -1092,6 +1163,44 @@ class EmbroideryEmpireApp {
     if (phoneInput) {
       initPhoneInput(phoneInput, () => TRANSLATIONS[this.locale].form.phoneError);
     }
+
+    const dropzone = document.getElementById('lead-dropzone');
+    const fileInput = document.getElementById('lead-file') as HTMLInputElement | null;
+    const clearFileBtn = document.getElementById('lead-file-clear');
+
+    fileInput?.addEventListener('change', () => {
+      this.setSelectedFile(fileInput.files?.[0] ?? null);
+    });
+
+    clearFileBtn?.addEventListener('click', () => {
+      this.clearSelectedFile();
+    });
+
+    if (dropzone) {
+      const setDrag = (active: boolean): void => {
+        dropzone.classList.toggle('is-dragover', active);
+      };
+      ['dragenter', 'dragover'].forEach((ev) => {
+        dropzone.addEventListener(ev, (e) => {
+          e.preventDefault();
+          setDrag(true);
+        });
+      });
+      ['dragleave', 'dragend'].forEach((ev) => {
+        dropzone.addEventListener(ev, () => setDrag(false));
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        setDrag(false);
+        const dropped = (e as DragEvent).dataTransfer?.files?.[0] ?? null;
+        if (dropped) this.setSelectedFile(dropped);
+      });
+    }
+
+    this.quoteDialog?.addEventListener('paste', (e) => {
+      const pastedFile = (e as ClipboardEvent).clipboardData?.files?.[0] ?? null;
+      if (pastedFile) this.setSelectedFile(pastedFile);
+    });
 
     const submitBtn = document.getElementById('lead-submit-btn') as HTMLButtonElement | null;
     const submitText = document.getElementById('lead-submit-text');
@@ -1122,11 +1231,18 @@ class EmbroideryEmpireApp {
         phone: cleanPhone,
         ...(commentVal ? { comment: commentVal } : {}),
         service: this.selectedServiceId,
+        ...(this.selectedFile
+          ? {
+              fileName: this.selectedFile.name,
+              fileSize: this.selectedFile.size,
+              fileType: this.selectedFile.type,
+            }
+          : {}),
         sourceUrl: window.location.href,
       };
 
       try {
-        const res = await submitEmbroideryLead(payload);
+        const res = await submitEmbroideryLead(payload, this.selectedFile);
         const gtagFn = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
         if (typeof gtagFn === 'function') {
           gtagFn('event', 'generate_lead', {
@@ -1154,6 +1270,7 @@ class EmbroideryEmpireApp {
 
     resetBtn?.addEventListener('click', () => {
       form.reset();
+      this.clearSelectedFile();
       if (successPanel) successPanel.hidden = true;
       form.hidden = false;
     });
