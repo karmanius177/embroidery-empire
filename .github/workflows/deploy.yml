@@ -30,6 +30,7 @@ jobs:
       - name: Build for GitHub Pages
         env:
           VITE_BASE: /embroidery-empire/
+          VITE_FORM_ENDPOINT: ${{ vars.VITE_FORM_ENDPOINT }}
         run: npm run build
       - name: Prerender language versions (uk, ru, en)
         env:
