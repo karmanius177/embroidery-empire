@@ -42,7 +42,7 @@ const SOCIAL_CHANNELS = [
   },
 ] as const;
 
-type SocialStackVariant = 'header' | 'hero' | 'banner' | 'surface' | 'dialog' | 'dock';
+type SocialStackVariant = 'header' | 'hero' | 'banner' | 'surface' | 'dialog';
 
 const SOCIAL_STACK_STYLES: Record<
   SocialStackVariant,
@@ -77,12 +77,6 @@ const SOCIAL_STACK_STYLES: Record<
       'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-line-strong bg-surface text-ink divide-x divide-line-strong',
     btn: 'inline-flex h-[2.55rem] w-[2.6rem] min-h-[2.55rem] min-w-[2.6rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-surface-muted',
     iconSize: 16,
-  },
-  dock: {
-    group:
-      'inline-flex shrink-0 items-center overflow-hidden rounded-full border border-[rgba(243,239,232,0.28)] text-[#f3efe8] divide-x divide-[rgba(243,239,232,0.22)]',
-    btn: 'inline-flex h-[3.15rem] w-[2.65rem] min-h-[3.15rem] min-w-[2.65rem] items-center justify-center transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.1)]',
-    iconSize: 17,
   },
 };
 
@@ -247,13 +241,11 @@ class EmbroideryEmpireApp {
     document.querySelectorAll<HTMLElement>('[data-social-stack]').forEach((slot) => {
       const variant = (slot.dataset.socialStack as SocialStackVariant) || 'surface';
       const cfg = SOCIAL_STACK_STYLES[variant] ?? SOCIAL_STACK_STYLES.surface;
-      const channels = variant === 'dock' ? SOCIAL_CHANNELS.slice(0, 1) : SOCIAL_CHANNELS;
       slot.className = cfg.group;
       slot.setAttribute('role', 'group');
-      slot.setAttribute('aria-label', channels.map((c) => c.name).join(', '));
-      slot.innerHTML = channels
-        .map(
-          (ch) => `
+      slot.setAttribute('aria-label', 'Telegram, WhatsApp, Viber');
+      slot.innerHTML = SOCIAL_CHANNELS.map(
+        (ch) => `
           <a
             href="${ch.href}"
             ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
@@ -265,8 +257,57 @@ class EmbroideryEmpireApp {
               <path d="${ch.svgPath}" />
             </svg>
           </a>`,
-        )
-        .join('');
+      ).join('');
+    });
+
+    this.bindDockSocialMenu();
+  }
+
+  private bindDockSocialMenu(): void {
+    const dropdown = document.getElementById('dock-social-dropdown');
+    const trigger = document.getElementById('dock-social-trigger') as HTMLButtonElement | null;
+    const menu = document.getElementById('dock-social-menu');
+    if (!dropdown || !trigger || !menu) return;
+
+    menu.innerHTML = SOCIAL_CHANNELS.map(
+      (ch) => `
+        <a
+          href="${ch.href}"
+          ${ch.external ? 'target="_blank" rel="noopener noreferrer"' : ''}
+          class="inline-flex size-10 min-h-10 min-w-10 items-center justify-center rounded-full text-[#f3efe8] transition-[background-color,color] duration-150 hover:bg-[rgba(243,239,232,0.12)] ${ch.hoverClass}"
+          aria-label="${ch.name}"
+          title="${ch.name}"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="${ch.svgPath}" />
+          </svg>
+        </a>`,
+    ).join('');
+
+    const close = (): void => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    };
+
+    trigger.addEventListener('click', () => {
+      const nextOpen = menu.hidden;
+      this.closeHeaderMenus();
+      menu.hidden = !nextOpen;
+      trigger.setAttribute('aria-expanded', String(nextOpen));
+    });
+
+    menu.addEventListener('click', () => close());
+
+    document.addEventListener('pointerdown', (e) => {
+      if (!dropdown.contains(e.target as Node)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        close();
+        trigger.focus();
+      }
     });
   }
 
