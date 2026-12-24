@@ -38,9 +38,9 @@ jobs:
           SERVER_PID=$!
           sleep 3
           for l in uk ru en; do
-            google-chrome --headless=new --no-sandbox --virtual-time-budget=5000 \
+            google-chrome --headless=new --no-sandbox --disable-gpu --log-level=3 --virtual-time-budget=5000 \
               --host-resolver-rules="MAP * ~NOTFOUND, EXCLUDE localhost" \
-              --dump-dom "http://localhost:4173/?lang=$l" \
+              --dump-dom "http://localhost:4173/?lang=$l" 2>/dev/null \
               | perl -0pe 's/<canvas.*?<\/canvas>//gs' > "/tmp/$l.html"
             grep -q 'review-card' "/tmp/$l.html"
           done
@@ -54,4 +54,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: 7a531cc118377e704f7c9c17613e6e49
-          command: pages deploy dist --project-name=imperia-vyshyvky --branch=main
+          command: pages deploy dist --project-name=imperia-vyshyvky --branch=main --commit-dirty=true
